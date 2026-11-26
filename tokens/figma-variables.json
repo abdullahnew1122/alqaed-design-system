@@ -1,0 +1,1942 @@
+{
+  "$source": {
+    "figmaFile": "g8YWL2owrkBFCxFNxszm7t",
+    "exportedAt": "2026-11-26"
+  },
+  "collections": {
+    "Primitives": {
+      "modes": [
+        "Value"
+      ],
+      "variables": {
+        "gold/50": {
+          "Value": "#fef9e8"
+        },
+        "gold/100": {
+          "Value": "#fef4d6"
+        },
+        "gold/200": {
+          "Value": "#fce7a6"
+        },
+        "gold/300": {
+          "Value": "#f9d35e"
+        },
+        "gold/400": {
+          "Value": "#f6bc1a"
+        },
+        "gold/500": {
+          "Value": "#f4a126"
+        },
+        "gold/600": {
+          "Value": "#d9850b"
+        },
+        "gold/700": {
+          "Value": "#a86608"
+        },
+        "gold/800": {
+          "Value": "#8a5300"
+        },
+        "gold/900": {
+          "Value": "#5c3700"
+        },
+        "gold/950": {
+          "Value": "#2e1c00"
+        },
+        "glow/200": {
+          "Value": "#fff89a"
+        },
+        "glow/400": {
+          "Value": "#fff101"
+        },
+        "green/50": {
+          "Value": "#f0faf4"
+        },
+        "green/100": {
+          "Value": "#e6f6ec"
+        },
+        "green/200": {
+          "Value": "#bfe8cf"
+        },
+        "green/300": {
+          "Value": "#8dd4aa"
+        },
+        "green/400": {
+          "Value": "#4cbe7f"
+        },
+        "green/500": {
+          "Value": "#22a861"
+        },
+        "green/600": {
+          "Value": "#0e7a43"
+        },
+        "green/700": {
+          "Value": "#0b5e34"
+        },
+        "green/800": {
+          "Value": "#08472a"
+        },
+        "green/900": {
+          "Value": "#052e1b"
+        },
+        "green/950": {
+          "Value": "#03190f"
+        },
+        "neutral/0": {
+          "Value": "#ffffff"
+        },
+        "neutral/25": {
+          "Value": "#fbf9f4"
+        },
+        "neutral/50": {
+          "Value": "#f7f3ea"
+        },
+        "neutral/100": {
+          "Value": "#efeadf"
+        },
+        "neutral/200": {
+          "Value": "#e9e3d5"
+        },
+        "neutral/300": {
+          "Value": "#d6cfbf"
+        },
+        "neutral/400": {
+          "Value": "#b3ab9a"
+        },
+        "neutral/500": {
+          "Value": "#8c8576"
+        },
+        "neutral/600": {
+          "Value": "#5c5547"
+        },
+        "neutral/700": {
+          "Value": "#3f3a31"
+        },
+        "neutral/800": {
+          "Value": "#2a2620"
+        },
+        "neutral/850": {
+          "Value": "#1f1c18"
+        },
+        "neutral/900": {
+          "Value": "#141210"
+        },
+        "neutral/950": {
+          "Value": "#0b0a08"
+        },
+        "neutral/logo-black": {
+          "Value": "#020101"
+        },
+        "red/50": {
+          "Value": "#fdecec"
+        },
+        "red/100": {
+          "Value": "#fad4d5"
+        },
+        "red/300": {
+          "Value": "#f08a8e"
+        },
+        "red/400": {
+          "Value": "#e5575c"
+        },
+        "red/500": {
+          "Value": "#d03238"
+        },
+        "red/600": {
+          "Value": "#a72027"
+        },
+        "red/800": {
+          "Value": "#5e1014"
+        },
+        "red/900": {
+          "Value": "#3a0d0f"
+        },
+        "orange/50": {
+          "Value": "#fdeadf"
+        },
+        "orange/100": {
+          "Value": "#fbd5be"
+        },
+        "orange/300": {
+          "Value": "#f2a06f"
+        },
+        "orange/400": {
+          "Value": "#ec8241"
+        },
+        "orange/500": {
+          "Value": "#e36414"
+        },
+        "orange/600": {
+          "Value": "#a8440a"
+        },
+        "orange/800": {
+          "Value": "#5a2a08"
+        },
+        "orange/900": {
+          "Value": "#361905"
+        },
+        "success/50": {
+          "Value": "#e3f5e7"
+        },
+        "success/100": {
+          "Value": "#c6ebcf"
+        },
+        "success/300": {
+          "Value": "#7dcf8f"
+        },
+        "success/400": {
+          "Value": "#4fc067"
+        },
+        "success/500": {
+          "Value": "#2ead4b"
+        },
+        "success/600": {
+          "Value": "#1f8a39"
+        },
+        "success/800": {
+          "Value": "#054d28"
+        },
+        "success/900": {
+          "Value": "#032e18"
+        },
+        "blue/50": {
+          "Value": "#e8f1fd"
+        },
+        "blue/100": {
+          "Value": "#cfe2fb"
+        },
+        "blue/300": {
+          "Value": "#7fb0f0"
+        },
+        "blue/400": {
+          "Value": "#5590e4"
+        },
+        "blue/500": {
+          "Value": "#2f6fd6"
+        },
+        "blue/600": {
+          "Value": "#2258ae"
+        },
+        "blue/800": {
+          "Value": "#12346b"
+        },
+        "blue/900": {
+          "Value": "#0b1f40"
+        },
+        "alpha/black-4": {
+          "Value": "#1412100a"
+        },
+        "alpha/black-8": {
+          "Value": "#14121014"
+        },
+        "alpha/black-12": {
+          "Value": "#1412101f"
+        },
+        "alpha/black-16": {
+          "Value": "#14121029"
+        },
+        "alpha/black-24": {
+          "Value": "#1412103d"
+        },
+        "alpha/black-48": {
+          "Value": "#1412107a"
+        },
+        "alpha/black-64": {
+          "Value": "#020101a3"
+        },
+        "alpha/white-8": {
+          "Value": "#ffffff14"
+        },
+        "alpha/white-12": {
+          "Value": "#ffffff1f"
+        },
+        "alpha/white-24": {
+          "Value": "#ffffff3d"
+        },
+        "alpha/white-64": {
+          "Value": "#ffffffa3"
+        },
+        "alpha/transparent": {
+          "Value": "#ffffff00"
+        }
+      }
+    },
+    "Dimension": {
+      "modes": [
+        "Value"
+      ],
+      "variables": {
+        "space/0": {
+          "Value": 0
+        },
+        "space/2": {
+          "Value": 2
+        },
+        "space/4": {
+          "Value": 4
+        },
+        "space/6": {
+          "Value": 6
+        },
+        "space/8": {
+          "Value": 8
+        },
+        "space/12": {
+          "Value": 12
+        },
+        "space/16": {
+          "Value": 16
+        },
+        "space/20": {
+          "Value": 20
+        },
+        "space/24": {
+          "Value": 24
+        },
+        "space/32": {
+          "Value": 32
+        },
+        "space/40": {
+          "Value": 40
+        },
+        "space/48": {
+          "Value": 48
+        },
+        "space/64": {
+          "Value": 64
+        },
+        "radius/none": {
+          "Value": 0
+        },
+        "radius/xs": {
+          "Value": 4
+        },
+        "radius/sm": {
+          "Value": 8
+        },
+        "radius/md": {
+          "Value": 12
+        },
+        "radius/lg": {
+          "Value": 16
+        },
+        "radius/xl": {
+          "Value": 24
+        },
+        "radius/2xl": {
+          "Value": 32
+        },
+        "radius/full": {
+          "Value": 9999
+        },
+        "size/control/sm": {
+          "Value": 36
+        },
+        "size/control/md": {
+          "Value": 48
+        },
+        "size/control/lg": {
+          "Value": 56
+        },
+        "size/icon/xs": {
+          "Value": 12
+        },
+        "size/icon/sm": {
+          "Value": 16
+        },
+        "size/icon/md": {
+          "Value": 20
+        },
+        "size/icon/lg": {
+          "Value": 24
+        },
+        "size/icon/xl": {
+          "Value": 32
+        },
+        "size/avatar/xs": {
+          "Value": 24
+        },
+        "size/avatar/sm": {
+          "Value": 32
+        },
+        "size/avatar/md": {
+          "Value": 40
+        },
+        "size/avatar/lg": {
+          "Value": 56
+        },
+        "size/avatar/xl": {
+          "Value": 72
+        },
+        "size/touch-target": {
+          "Value": 48
+        },
+        "size/fab": {
+          "Value": 64
+        },
+        "size/app-bar": {
+          "Value": 56
+        },
+        "size/bottom-nav": {
+          "Value": 72
+        },
+        "size/screen/width": {
+          "Value": 390
+        },
+        "size/screen/height": {
+          "Value": 844
+        },
+        "layout/gutter": {
+          "Value": 16
+        },
+        "layout/card-padding": {
+          "Value": 24
+        },
+        "layout/section-gap": {
+          "Value": 24
+        },
+        "border/width/none": {
+          "Value": 0
+        },
+        "border/width/default": {
+          "Value": 1
+        },
+        "border/width/strong": {
+          "Value": 1.5
+        },
+        "border/width/focus": {
+          "Value": 2
+        },
+        "opacity/disabled": {
+          "Value": 40
+        },
+        "opacity/pressed": {
+          "Value": 88
+        },
+        "opacity/scrim": {
+          "Value": 48
+        },
+        "blur/sm": {
+          "Value": 8
+        },
+        "blur/md": {
+          "Value": 16
+        },
+        "blur/lg": {
+          "Value": 24
+        },
+        "blur/xl": {
+          "Value": 48
+        },
+        "motion/duration/fast": {
+          "Value": 0.15
+        },
+        "motion/duration/base": {
+          "Value": 0.2
+        },
+        "motion/duration/slow": {
+          "Value": 0.25
+        },
+        "motion/duration/celebrate": {
+          "Value": 0.6
+        },
+        "motion/easing/standard": {
+          "Value": "cubic-bezier(0.2, 0, 0, 1)"
+        }
+      }
+    },
+    "Brand": {
+      "modes": [
+        "Loyalty",
+        "Marketing",
+        "Sales"
+      ],
+      "variables": {
+        "brand/primary": {
+          "Loyalty": "{gold/400}",
+          "Marketing": "{gold/400}",
+          "Sales": "{green/600}"
+        },
+        "brand/primary-hover": {
+          "Loyalty": "{gold/300}",
+          "Marketing": "{gold/300}",
+          "Sales": "{green/500}"
+        },
+        "brand/primary-pressed": {
+          "Loyalty": "{gold/500}",
+          "Marketing": "{gold/500}",
+          "Sales": "{green/700}"
+        },
+        "brand/on-primary": {
+          "Loyalty": "{neutral/900}",
+          "Marketing": "{neutral/900}",
+          "Sales": "{neutral/0}"
+        },
+        "brand/soft": {
+          "Loyalty": "{gold/200}",
+          "Marketing": "{gold/200}",
+          "Sales": "{green/200}"
+        },
+        "brand/pale": {
+          "Loyalty": "{gold/100}",
+          "Marketing": "{gold/100}",
+          "Sales": "{green/100}"
+        },
+        "brand/text": {
+          "Loyalty": "{gold/800}",
+          "Marketing": "{gold/800}",
+          "Sales": "{green/700}"
+        },
+        "brand/border": {
+          "Loyalty": "{gold/300}",
+          "Marketing": "{gold/300}",
+          "Sales": "{green/300}"
+        },
+        "brand/focus": {
+          "Loyalty": "{gold/500}",
+          "Marketing": "{gold/500}",
+          "Sales": "{green/500}"
+        },
+        "brand/dark/primary": {
+          "Loyalty": "{gold/400}",
+          "Marketing": "{gold/400}",
+          "Sales": "{green/500}"
+        },
+        "brand/dark/primary-hover": {
+          "Loyalty": "{gold/300}",
+          "Marketing": "{gold/300}",
+          "Sales": "{green/400}"
+        },
+        "brand/dark/primary-pressed": {
+          "Loyalty": "{gold/500}",
+          "Marketing": "{gold/500}",
+          "Sales": "{green/600}"
+        },
+        "brand/dark/on-primary": {
+          "Loyalty": "{neutral/900}",
+          "Marketing": "{neutral/900}",
+          "Sales": "{neutral/900}"
+        },
+        "brand/dark/soft": {
+          "Loyalty": "{gold/900}",
+          "Marketing": "{gold/900}",
+          "Sales": "{green/800}"
+        },
+        "brand/dark/pale": {
+          "Loyalty": "{gold/950}",
+          "Marketing": "{gold/950}",
+          "Sales": "{green/950}"
+        },
+        "brand/dark/text": {
+          "Loyalty": "{gold/300}",
+          "Marketing": "{gold/300}",
+          "Sales": "{green/300}"
+        },
+        "brand/dark/border": {
+          "Loyalty": "{gold/700}",
+          "Marketing": "{gold/700}",
+          "Sales": "{green/700}"
+        },
+        "brand/gradient/start": {
+          "Loyalty": "{gold/500}",
+          "Marketing": "{gold/500}",
+          "Sales": "{green/700}"
+        },
+        "brand/gradient/mid": {
+          "Loyalty": "{gold/400}",
+          "Marketing": "{gold/400}",
+          "Sales": "{green/600}"
+        },
+        "brand/gradient/end": {
+          "Loyalty": "{glow/400}",
+          "Marketing": "{glow/400}",
+          "Sales": "{green/500}"
+        },
+        "brand/gradient/on": {
+          "Loyalty": "{neutral/900}",
+          "Marketing": "{neutral/900}",
+          "Sales": "{neutral/0}"
+        },
+        "brand/gradient-soft/start": {
+          "Loyalty": "{gold/100}",
+          "Marketing": "{gold/100}",
+          "Sales": "{green/100}"
+        },
+        "brand/app-bar/bg": {
+          "Loyalty": "{gold/400}",
+          "Marketing": "{neutral/900}",
+          "Sales": "{green/600}"
+        },
+        "brand/app-bar/fg": {
+          "Loyalty": "{neutral/900}",
+          "Marketing": "{neutral/0}",
+          "Sales": "{neutral/0}"
+        },
+        "brand/app-bar/accent": {
+          "Loyalty": "{neutral/900}",
+          "Marketing": "{gold/400}",
+          "Sales": "{green/200}"
+        },
+        "brand/dark/app-bar/bg": {
+          "Loyalty": "{neutral/850}",
+          "Marketing": "{neutral/950}",
+          "Sales": "{green/900}"
+        },
+        "brand/dark/app-bar/fg": {
+          "Loyalty": "{neutral/0}",
+          "Marketing": "{neutral/0}",
+          "Sales": "{neutral/0}"
+        },
+        "brand/dark/app-bar/accent": {
+          "Loyalty": "{gold/400}",
+          "Marketing": "{gold/400}",
+          "Sales": "{green/400}"
+        },
+        "brand/hero/bg": {
+          "Loyalty": "{gold/400}",
+          "Marketing": "{neutral/900}",
+          "Sales": "{green/600}"
+        },
+        "brand/hero/fg": {
+          "Loyalty": "{neutral/900}",
+          "Marketing": "{neutral/0}",
+          "Sales": "{neutral/0}"
+        },
+        "brand/hero/accent": {
+          "Loyalty": "{neutral/900}",
+          "Marketing": "{gold/400}",
+          "Sales": "{green/200}"
+        },
+        "brand/map/employee": {
+          "Loyalty": "{gold/400}",
+          "Marketing": "{gold/400}",
+          "Sales": "{green/500}"
+        },
+        "brand/map/employee-stroke": {
+          "Loyalty": "{neutral/900}",
+          "Marketing": "{neutral/900}",
+          "Sales": "{green/700}"
+        }
+      }
+    },
+    "Color": {
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "variables": {
+        "bg/canvas": {
+          "Light": "{neutral/50}",
+          "Dark": "{neutral/950}"
+        },
+        "bg/surface": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/900}"
+        },
+        "bg/surface-raised": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/850}"
+        },
+        "bg/surface-sunken": {
+          "Light": "{neutral/100}",
+          "Dark": "{neutral/950}"
+        },
+        "bg/subtle": {
+          "Light": "{neutral/25}",
+          "Dark": "{neutral/850}"
+        },
+        "bg/muted": {
+          "Light": "{neutral/100}",
+          "Dark": "{neutral/800}"
+        },
+        "bg/inverse": {
+          "Light": "{neutral/900}",
+          "Dark": "{neutral/0}"
+        },
+        "bg/disabled": {
+          "Light": "{neutral/100}",
+          "Dark": "{neutral/800}"
+        },
+        "bg/skeleton": {
+          "Light": "{neutral/100}",
+          "Dark": "{neutral/800}"
+        },
+        "bg/skeleton-highlight": {
+          "Light": "{neutral/50}",
+          "Dark": "{neutral/700}"
+        },
+        "bg/scrim": {
+          "Light": "{alpha/black-48}",
+          "Dark": "{alpha/black-64}"
+        },
+        "bg/hover": {
+          "Light": "{alpha/black-4}",
+          "Dark": "{alpha/white-8}"
+        },
+        "bg/pressed": {
+          "Light": "{alpha/black-8}",
+          "Dark": "{alpha/white-12}"
+        },
+        "bg/transparent": {
+          "Light": "{alpha/transparent}",
+          "Dark": "{alpha/transparent}"
+        },
+        "text/primary": {
+          "Light": "{neutral/900}",
+          "Dark": "{neutral/25}"
+        },
+        "text/secondary": {
+          "Light": "{neutral/600}",
+          "Dark": "{neutral/400}"
+        },
+        "text/muted": {
+          "Light": "{neutral/500}",
+          "Dark": "{neutral/500}"
+        },
+        "text/disabled": {
+          "Light": "{neutral/400}",
+          "Dark": "{neutral/600}"
+        },
+        "text/inverse": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/900}"
+        },
+        "text/on-accent": {
+          "Light": "{brand/on-primary}",
+          "Dark": "{brand/dark/on-primary}"
+        },
+        "text/on-dark": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/0}"
+        },
+        "text/on-light": {
+          "Light": "{neutral/900}",
+          "Dark": "{neutral/900}"
+        },
+        "text/link": {
+          "Light": "{brand/text}",
+          "Dark": "{brand/dark/text}"
+        },
+        "text/positive": {
+          "Light": "{success/800}",
+          "Dark": "{success/300}"
+        },
+        "text/warning": {
+          "Light": "{orange/800}",
+          "Dark": "{orange/300}"
+        },
+        "text/negative": {
+          "Light": "{red/600}",
+          "Dark": "{red/300}"
+        },
+        "text/info": {
+          "Light": "{blue/800}",
+          "Dark": "{blue/300}"
+        },
+        "icon/primary": {
+          "Light": "{neutral/900}",
+          "Dark": "{neutral/25}"
+        },
+        "icon/secondary": {
+          "Light": "{neutral/600}",
+          "Dark": "{neutral/400}"
+        },
+        "icon/muted": {
+          "Light": "{neutral/500}",
+          "Dark": "{neutral/500}"
+        },
+        "icon/disabled": {
+          "Light": "{neutral/400}",
+          "Dark": "{neutral/600}"
+        },
+        "icon/inverse": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/900}"
+        },
+        "icon/on-accent": {
+          "Light": "{brand/on-primary}",
+          "Dark": "{brand/dark/on-primary}"
+        },
+        "icon/accent": {
+          "Light": "{brand/text}",
+          "Dark": "{brand/dark/text}"
+        },
+        "icon/logo": {
+          "Light": "{neutral/logo-black}",
+          "Dark": "{neutral/0}"
+        },
+        "border/default": {
+          "Light": "{neutral/200}",
+          "Dark": "{neutral/800}"
+        },
+        "border/strong": {
+          "Light": "{neutral/300}",
+          "Dark": "{neutral/700}"
+        },
+        "border/subtle": {
+          "Light": "{neutral/100}",
+          "Dark": "{neutral/850}"
+        },
+        "border/inverse": {
+          "Light": "{neutral/900}",
+          "Dark": "{neutral/0}"
+        },
+        "border/disabled": {
+          "Light": "{neutral/200}",
+          "Dark": "{neutral/800}"
+        },
+        "border/focus": {
+          "Light": "{brand/focus}",
+          "Dark": "{brand/focus}"
+        },
+        "border/accent": {
+          "Light": "{brand/primary}",
+          "Dark": "{brand/dark/primary}"
+        },
+        "accent/solid": {
+          "Light": "{brand/primary}",
+          "Dark": "{brand/dark/primary}"
+        },
+        "accent/hover": {
+          "Light": "{brand/primary-hover}",
+          "Dark": "{brand/dark/primary-hover}"
+        },
+        "accent/pressed": {
+          "Light": "{brand/primary-pressed}",
+          "Dark": "{brand/dark/primary-pressed}"
+        },
+        "accent/soft": {
+          "Light": "{brand/soft}",
+          "Dark": "{brand/dark/soft}"
+        },
+        "accent/pale": {
+          "Light": "{brand/pale}",
+          "Dark": "{brand/dark/pale}"
+        },
+        "accent/text": {
+          "Light": "{brand/text}",
+          "Dark": "{brand/dark/text}"
+        },
+        "accent/border": {
+          "Light": "{brand/border}",
+          "Dark": "{brand/dark/border}"
+        },
+        "accent/on-solid": {
+          "Light": "{brand/on-primary}",
+          "Dark": "{brand/dark/on-primary}"
+        },
+        "accent/glow": {
+          "Light": "{glow/400}",
+          "Dark": "{glow/400}"
+        },
+        "gradient/brand/start": {
+          "Light": "{brand/gradient/start}",
+          "Dark": "{brand/gradient/start}"
+        },
+        "gradient/brand/mid": {
+          "Light": "{brand/gradient/mid}",
+          "Dark": "{brand/gradient/mid}"
+        },
+        "gradient/brand/end": {
+          "Light": "{brand/gradient/end}",
+          "Dark": "{brand/gradient/end}"
+        },
+        "gradient/brand/on": {
+          "Light": "{brand/gradient/on}",
+          "Dark": "{brand/gradient/on}"
+        },
+        "gradient/soft/start": {
+          "Light": "{brand/gradient-soft/start}",
+          "Dark": "{brand/dark/pale}"
+        },
+        "gradient/soft/end": {
+          "Light": "{neutral/50}",
+          "Dark": "{neutral/950}"
+        },
+        "app-bar/bg": {
+          "Light": "{brand/app-bar/bg}",
+          "Dark": "{brand/dark/app-bar/bg}"
+        },
+        "app-bar/fg": {
+          "Light": "{brand/app-bar/fg}",
+          "Dark": "{brand/dark/app-bar/fg}"
+        },
+        "app-bar/accent": {
+          "Light": "{brand/app-bar/accent}",
+          "Dark": "{brand/dark/app-bar/accent}"
+        },
+        "hero/bg": {
+          "Light": "{brand/hero/bg}",
+          "Dark": "{brand/dark/app-bar/bg}"
+        },
+        "hero/fg": {
+          "Light": "{brand/hero/fg}",
+          "Dark": "{brand/dark/app-bar/fg}"
+        },
+        "hero/accent": {
+          "Light": "{brand/hero/accent}",
+          "Dark": "{brand/dark/app-bar/accent}"
+        },
+        "nav/bg": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/900}"
+        },
+        "nav/active": {
+          "Light": "{brand/text}",
+          "Dark": "{brand/dark/text}"
+        },
+        "nav/active-indicator": {
+          "Light": "{brand/soft}",
+          "Dark": "{brand/dark/soft}"
+        },
+        "nav/inactive": {
+          "Light": "{neutral/600}",
+          "Dark": "{neutral/400}"
+        },
+        "status/positive/solid": {
+          "Light": "{success/500}",
+          "Dark": "{success/500}"
+        },
+        "status/positive/soft": {
+          "Light": "{success/50}",
+          "Dark": "{success/900}"
+        },
+        "status/positive/border": {
+          "Light": "{success/300}",
+          "Dark": "{success/800}"
+        },
+        "status/positive/on-solid": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/0}"
+        },
+        "status/warning/solid": {
+          "Light": "{orange/500}",
+          "Dark": "{orange/400}"
+        },
+        "status/warning/soft": {
+          "Light": "{orange/50}",
+          "Dark": "{orange/900}"
+        },
+        "status/warning/border": {
+          "Light": "{orange/300}",
+          "Dark": "{orange/800}"
+        },
+        "status/warning/on-solid": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/900}"
+        },
+        "status/negative/solid": {
+          "Light": "{red/500}",
+          "Dark": "{red/400}"
+        },
+        "status/negative/soft": {
+          "Light": "{red/50}",
+          "Dark": "{red/900}"
+        },
+        "status/negative/border": {
+          "Light": "{red/300}",
+          "Dark": "{red/800}"
+        },
+        "status/negative/on-solid": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/0}"
+        },
+        "status/info/solid": {
+          "Light": "{blue/500}",
+          "Dark": "{blue/400}"
+        },
+        "status/info/soft": {
+          "Light": "{blue/50}",
+          "Dark": "{blue/900}"
+        },
+        "status/info/border": {
+          "Light": "{blue/300}",
+          "Dark": "{blue/800}"
+        },
+        "status/info/on-solid": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/0}"
+        },
+        "status/neutral/solid": {
+          "Light": "{neutral/500}",
+          "Dark": "{neutral/500}"
+        },
+        "status/neutral/soft": {
+          "Light": "{neutral/100}",
+          "Dark": "{neutral/800}"
+        },
+        "status/neutral/border": {
+          "Light": "{neutral/300}",
+          "Dark": "{neutral/700}"
+        },
+        "merchant/registered": {
+          "Light": "{neutral/500}",
+          "Dark": "{neutral/400}"
+        },
+        "merchant/registered-soft": {
+          "Light": "{neutral/100}",
+          "Dark": "{neutral/800}"
+        },
+        "merchant/pending": {
+          "Light": "{orange/500}",
+          "Dark": "{orange/400}"
+        },
+        "merchant/pending-soft": {
+          "Light": "{orange/50}",
+          "Dark": "{orange/900}"
+        },
+        "merchant/coded": {
+          "Light": "{gold/500}",
+          "Dark": "{gold/400}"
+        },
+        "merchant/coded-soft": {
+          "Light": "{gold/100}",
+          "Dark": "{gold/950}"
+        },
+        "map/pin/employee": {
+          "Light": "{brand/map/employee}",
+          "Dark": "{brand/map/employee}"
+        },
+        "map/pin/employee-stroke": {
+          "Light": "{brand/map/employee-stroke}",
+          "Dark": "{brand/map/employee-stroke}"
+        },
+        "map/pin/marketing": {
+          "Light": "{gold/400}",
+          "Dark": "{gold/400}"
+        },
+        "map/pin/sales": {
+          "Light": "{green/500}",
+          "Dark": "{green/500}"
+        },
+        "map/pin/merchant-registered": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/800}"
+        },
+        "map/pin/merchant-registered-stroke": {
+          "Light": "{neutral/500}",
+          "Dark": "{neutral/400}"
+        },
+        "map/pin/merchant-coded": {
+          "Light": "{neutral/900}",
+          "Dark": "{neutral/0}"
+        },
+        "map/pin/merchant-coded-mark": {
+          "Light": "{gold/400}",
+          "Dark": "{gold/600}"
+        },
+        "map/pin/me": {
+          "Light": "{blue/500}",
+          "Dark": "{blue/400}"
+        },
+        "map/base": {
+          "Light": "{neutral/100}",
+          "Dark": "{neutral/850}"
+        },
+        "map/road": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/700}"
+        },
+        "map/water": {
+          "Light": "{blue/100}",
+          "Dark": "{blue/900}"
+        },
+        "map/park": {
+          "Light": "{green/100}",
+          "Dark": "{green/900}"
+        },
+        "presence/online": {
+          "Light": "{success/500}",
+          "Dark": "{success/400}"
+        },
+        "presence/idle": {
+          "Light": "{orange/500}",
+          "Dark": "{orange/400}"
+        },
+        "presence/offline": {
+          "Light": "{neutral/400}",
+          "Dark": "{neutral/600}"
+        },
+        "shadow/soft": {
+          "Light": "{alpha/black-4}",
+          "Dark": "{alpha/black-48}"
+        },
+        "shadow/default": {
+          "Light": "{alpha/black-8}",
+          "Dark": "{alpha/black-48}"
+        },
+        "shadow/strong": {
+          "Light": "{alpha/black-16}",
+          "Dark": "{alpha/black-64}"
+        },
+        "shadow/focus": {
+          "Light": "{brand/soft}",
+          "Dark": "{brand/dark/soft}"
+        },
+        "control/secondary/bg": {
+          "Light": "{neutral/100}",
+          "Dark": "{neutral/800}"
+        },
+        "control/secondary/bg-pressed": {
+          "Light": "{neutral/200}",
+          "Dark": "{neutral/700}"
+        },
+        "control/track": {
+          "Light": "{neutral/200}",
+          "Dark": "{neutral/700}"
+        },
+        "control/thumb": {
+          "Light": "{neutral/0}",
+          "Dark": "{neutral/0}"
+        },
+        "control/outline-pressed": {
+          "Light": "{neutral/100}",
+          "Dark": "{neutral/800}"
+        }
+      }
+    },
+    "Language": {
+      "modes": [
+        "Arabic",
+        "English"
+      ],
+      "variables": {
+        "font/family/primary": {
+          "Arabic": "Shubbak",
+          "English": "Outfit"
+        },
+        "font/family/numeric": {
+          "Arabic": "Outfit",
+          "English": "Outfit"
+        },
+        "font/weight/regular": {
+          "Arabic": 400,
+          "English": 400
+        },
+        "font/weight/medium": {
+          "Arabic": 500,
+          "English": 500
+        },
+        "font/weight/bold": {
+          "Arabic": 700,
+          "English": 700
+        },
+        "font/weight/extrabold": {
+          "Arabic": 800,
+          "English": 800
+        },
+        "type/display/number/size": {
+          "Arabic": 56,
+          "English": 56
+        },
+        "type/display/number/line-height": {
+          "Arabic": 60,
+          "English": 60
+        },
+        "type/display/number/tracking": {
+          "Arabic": 0,
+          "English": -1
+        },
+        "type/display/lg/size": {
+          "Arabic": 32,
+          "English": 32
+        },
+        "type/display/lg/line-height": {
+          "Arabic": 44,
+          "English": 40
+        },
+        "type/display/lg/tracking": {
+          "Arabic": 0,
+          "English": -0.5
+        },
+        "type/display/md/size": {
+          "Arabic": 24,
+          "English": 24
+        },
+        "type/display/md/line-height": {
+          "Arabic": 34,
+          "English": 32
+        },
+        "type/display/md/tracking": {
+          "Arabic": 0,
+          "English": -0.25
+        },
+        "type/title/lg/size": {
+          "Arabic": 20,
+          "English": 20
+        },
+        "type/title/lg/line-height": {
+          "Arabic": 30,
+          "English": 28
+        },
+        "type/title/lg/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "type/title/md/size": {
+          "Arabic": 18,
+          "English": 18
+        },
+        "type/title/md/line-height": {
+          "Arabic": 28,
+          "English": 26
+        },
+        "type/title/md/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "type/body/lg/size": {
+          "Arabic": 18,
+          "English": 18
+        },
+        "type/body/lg/line-height": {
+          "Arabic": 28,
+          "English": 26
+        },
+        "type/body/lg/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "type/body/md/size": {
+          "Arabic": 16,
+          "English": 16
+        },
+        "type/body/md/line-height": {
+          "Arabic": 26,
+          "English": 24
+        },
+        "type/body/md/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "type/body/sm/size": {
+          "Arabic": 14,
+          "English": 14
+        },
+        "type/body/sm/line-height": {
+          "Arabic": 22,
+          "English": 20
+        },
+        "type/body/sm/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "type/caption/md/size": {
+          "Arabic": 12,
+          "English": 12
+        },
+        "type/caption/md/line-height": {
+          "Arabic": 18,
+          "English": 16
+        },
+        "type/caption/md/tracking": {
+          "Arabic": 0,
+          "English": 0.1
+        },
+        "type/caption/sm/size": {
+          "Arabic": 11,
+          "English": 11
+        },
+        "type/caption/sm/line-height": {
+          "Arabic": 16,
+          "English": 14
+        },
+        "type/caption/sm/tracking": {
+          "Arabic": 0,
+          "English": 0.2
+        },
+        "type/button/lg/size": {
+          "Arabic": 18,
+          "English": 18
+        },
+        "type/button/lg/line-height": {
+          "Arabic": 26,
+          "English": 24
+        },
+        "type/button/lg/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "type/button/md/size": {
+          "Arabic": 16,
+          "English": 16
+        },
+        "type/button/md/line-height": {
+          "Arabic": 24,
+          "English": 22
+        },
+        "type/button/md/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "type/button/sm/size": {
+          "Arabic": 14,
+          "English": 14
+        },
+        "type/button/sm/line-height": {
+          "Arabic": 20,
+          "English": 20
+        },
+        "type/button/sm/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "type/number/xl/size": {
+          "Arabic": 40,
+          "English": 40
+        },
+        "type/number/xl/line-height": {
+          "Arabic": 44,
+          "English": 44
+        },
+        "type/number/xl/tracking": {
+          "Arabic": -0.5,
+          "English": -0.5
+        },
+        "type/number/lg/size": {
+          "Arabic": 32,
+          "English": 32
+        },
+        "type/number/lg/line-height": {
+          "Arabic": 36,
+          "English": 36
+        },
+        "type/number/lg/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "type/number/md/size": {
+          "Arabic": 20,
+          "English": 20
+        },
+        "type/number/md/line-height": {
+          "Arabic": 24,
+          "English": 24
+        },
+        "type/number/md/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "type/number/sm/size": {
+          "Arabic": 14,
+          "English": 14
+        },
+        "type/number/sm/line-height": {
+          "Arabic": 18,
+          "English": 18
+        },
+        "type/number/sm/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "type/number/xs/size": {
+          "Arabic": 12,
+          "English": 12
+        },
+        "type/number/xs/line-height": {
+          "Arabic": 16,
+          "English": 16
+        },
+        "type/number/xs/tracking": {
+          "Arabic": 0,
+          "English": 0
+        },
+        "locale/code": {
+          "Arabic": "ar",
+          "English": "en"
+        },
+        "locale/dir": {
+          "Arabic": "rtl",
+          "English": "ltr"
+        },
+        "content/app/name": {
+          "Arabic": "القائد",
+          "English": "Al-Qaed"
+        },
+        "content/action/confirm": {
+          "Arabic": "تأكيد",
+          "English": "Confirm"
+        },
+        "content/action/cancel": {
+          "Arabic": "إلغاء",
+          "English": "Cancel"
+        },
+        "content/action/save": {
+          "Arabic": "حفظ",
+          "English": "Save"
+        },
+        "content/action/next": {
+          "Arabic": "التالي",
+          "English": "Next"
+        },
+        "content/action/back": {
+          "Arabic": "رجوع",
+          "English": "Back"
+        },
+        "content/action/done": {
+          "Arabic": "تم",
+          "English": "Done"
+        },
+        "content/action/retry": {
+          "Arabic": "حاول تاني",
+          "English": "Try again"
+        },
+        "content/action/scan": {
+          "Arabic": "امسح",
+          "English": "Scan"
+        },
+        "content/action/scan-code": {
+          "Arabic": "امسح الكود",
+          "English": "Scan code"
+        },
+        "content/action/login": {
+          "Arabic": "تسجيل الدخول",
+          "English": "Log in"
+        },
+        "content/action/logout": {
+          "Arabic": "تسجيل الخروج",
+          "English": "Log out"
+        },
+        "content/action/continue": {
+          "Arabic": "متابعة",
+          "English": "Continue"
+        },
+        "content/action/view-all": {
+          "Arabic": "عرض الكل",
+          "English": "View all"
+        },
+        "content/action/approve": {
+          "Arabic": "اعتماد",
+          "English": "Approve"
+        },
+        "content/action/reject": {
+          "Arabic": "رفض",
+          "English": "Reject"
+        },
+        "content/action/edit": {
+          "Arabic": "تعديل",
+          "English": "Edit"
+        },
+        "content/action/delete": {
+          "Arabic": "حذف",
+          "English": "Delete"
+        },
+        "content/action/close": {
+          "Arabic": "إغلاق",
+          "English": "Close"
+        },
+        "content/action/search": {
+          "Arabic": "بحث",
+          "English": "Search"
+        },
+        "content/action/filter": {
+          "Arabic": "فلترة",
+          "English": "Filter"
+        },
+        "content/action/apply": {
+          "Arabic": "تطبيق",
+          "English": "Apply"
+        },
+        "content/action/reset": {
+          "Arabic": "إعادة ضبط",
+          "English": "Reset"
+        },
+        "content/action/new-visit": {
+          "Arabic": "زيارة جديدة",
+          "English": "New visit"
+        },
+        "content/action/request-coding": {
+          "Arabic": "طلب تكويد",
+          "English": "Request coding"
+        },
+        "content/action/start-shift": {
+          "Arabic": "ابدأ الشغل",
+          "English": "Start shift"
+        },
+        "content/action/end-shift": {
+          "Arabic": "إنهاء الشغل",
+          "English": "End shift"
+        },
+        "content/action/open-settings": {
+          "Arabic": "افتح الإعدادات",
+          "English": "Open settings"
+        },
+        "content/action/spin": {
+          "Arabic": "لف العجلة",
+          "English": "Spin the wheel"
+        },
+        "content/action/redeem": {
+          "Arabic": "استلم الهدية",
+          "English": "Redeem gift"
+        },
+        "content/action/add-photo": {
+          "Arabic": "إضافة صورة",
+          "English": "Add photo"
+        },
+        "content/action/use-location": {
+          "Arabic": "استخدم موقعي",
+          "English": "Use my location"
+        },
+        "content/action/resend": {
+          "Arabic": "إعادة إرسال الكود",
+          "English": "Resend code"
+        },
+        "content/action/mark-all-read": {
+          "Arabic": "تحديد الكل كمقروء",
+          "English": "Mark all as read"
+        },
+        "content/action/deliver-gift": {
+          "Arabic": "تسليم الهدية",
+          "English": "Deliver gift"
+        },
+        "content/field/phone": {
+          "Arabic": "رقم الموبايل",
+          "English": "Mobile number"
+        },
+        "content/field/password": {
+          "Arabic": "كلمة السر",
+          "English": "Password"
+        },
+        "content/field/name": {
+          "Arabic": "الاسم",
+          "English": "Name"
+        },
+        "content/field/shop-name": {
+          "Arabic": "اسم المحل",
+          "English": "Shop name"
+        },
+        "content/field/governorate": {
+          "Arabic": "المحافظة",
+          "English": "Governorate"
+        },
+        "content/field/notes": {
+          "Arabic": "ملاحظات",
+          "English": "Notes"
+        },
+        "content/field/placeholder": {
+          "Arabic": "اكتب هنا",
+          "English": "Type here"
+        },
+        "content/field/select-placeholder": {
+          "Arabic": "اختار",
+          "English": "Select"
+        },
+        "content/field/search-merchant": {
+          "Arabic": "ابحث عن تاجر",
+          "English": "Search merchants"
+        },
+        "content/field/helper": {
+          "Arabic": "نص مساعد يوضح المطلوب",
+          "English": "Helper text that explains the field"
+        },
+        "content/field/error": {
+          "Arabic": "الحقل ده مطلوب",
+          "English": "This field is required"
+        },
+        "content/field/otp": {
+          "Arabic": "كود التحقق",
+          "English": "Verification code"
+        },
+        "content/field/date": {
+          "Arabic": "التاريخ",
+          "English": "Date"
+        },
+        "content/field/quantity": {
+          "Arabic": "عدد الشكاير",
+          "English": "Number of sacks"
+        },
+        "content/field/location": {
+          "Arabic": "الموقع",
+          "English": "Location"
+        },
+        "content/field/merchant-type": {
+          "Arabic": "نوع التاجر",
+          "English": "Merchant type"
+        },
+        "content/field/terms": {
+          "Arabic": "موافق على الشروط والأحكام",
+          "English": "I agree to the terms"
+        },
+        "content/field/reject-reason": {
+          "Arabic": "سبب الرفض",
+          "English": "Reason for rejection"
+        },
+        "content/nav/home": {
+          "Arabic": "الرئيسية",
+          "English": "Home"
+        },
+        "content/nav/rewards": {
+          "Arabic": "الهدايا",
+          "English": "Rewards"
+        },
+        "content/nav/history": {
+          "Arabic": "السجل",
+          "English": "History"
+        },
+        "content/nav/profile": {
+          "Arabic": "حسابي",
+          "English": "Profile"
+        },
+        "content/nav/map": {
+          "Arabic": "الخريطة",
+          "English": "Map"
+        },
+        "content/nav/merchants": {
+          "Arabic": "التجار",
+          "English": "Merchants"
+        },
+        "content/nav/team": {
+          "Arabic": "الفريق",
+          "English": "Team"
+        },
+        "content/nav/requests": {
+          "Arabic": "الطلبات",
+          "English": "Requests"
+        },
+        "content/nav/reports": {
+          "Arabic": "التقارير",
+          "English": "Reports"
+        },
+        "content/nav/visits": {
+          "Arabic": "الزيارات",
+          "English": "Visits"
+        },
+        "content/nav/notifications": {
+          "Arabic": "الإشعارات",
+          "English": "Notifications"
+        },
+        "content/status/registered": {
+          "Arabic": "مسجّل",
+          "English": "Registered"
+        },
+        "content/status/pending": {
+          "Arabic": "قيد المراجعة",
+          "English": "Pending"
+        },
+        "content/status/coded": {
+          "Arabic": "مكوّد",
+          "English": "Coded"
+        },
+        "content/status/approved": {
+          "Arabic": "تم الاعتماد",
+          "English": "Approved"
+        },
+        "content/status/rejected": {
+          "Arabic": "مرفوض",
+          "English": "Rejected"
+        },
+        "content/status/online": {
+          "Arabic": "متصل",
+          "English": "Online"
+        },
+        "content/status/offline": {
+          "Arabic": "غير متصل",
+          "English": "Offline"
+        },
+        "content/status/syncing": {
+          "Arabic": "جاري المزامنة",
+          "English": "Syncing"
+        },
+        "content/status/available": {
+          "Arabic": "متاحة",
+          "English": "Available"
+        },
+        "content/status/redeemed": {
+          "Arabic": "تم الاستلام",
+          "English": "Redeemed"
+        },
+        "content/status/expired": {
+          "Arabic": "منتهية",
+          "English": "Expired"
+        },
+        "content/status/played": {
+          "Arabic": "اتلعبت",
+          "English": "Played"
+        },
+        "content/status/ready": {
+          "Arabic": "جاهزة",
+          "English": "Ready"
+        },
+        "content/status/locked": {
+          "Arabic": "مقفولة",
+          "English": "Locked"
+        },
+        "content/status/new": {
+          "Arabic": "جديد",
+          "English": "New"
+        },
+        "content/status/success": {
+          "Arabic": "تم بنجاح",
+          "English": "Success"
+        },
+        "content/status/info": {
+          "Arabic": "معلومة",
+          "English": "Info"
+        },
+        "content/status/warning": {
+          "Arabic": "تنبيه",
+          "English": "Warning"
+        },
+        "content/status/error": {
+          "Arabic": "خطأ",
+          "English": "Error"
+        },
+        "content/merchant/t2": {
+          "Arabic": "T2",
+          "English": "T2"
+        },
+        "content/merchant/t3": {
+          "Arabic": "T3",
+          "English": "T3"
+        },
+        "content/merchant/farm": {
+          "Arabic": "مزرعة",
+          "English": "Farm"
+        },
+        "content/loyalty/points": {
+          "Arabic": "نقطة",
+          "English": "points"
+        },
+        "content/loyalty/your-points": {
+          "Arabic": "رصيد نقاطك",
+          "English": "Your points"
+        },
+        "content/loyalty/remaining": {
+          "Arabic": "باقي 30 نقطة وتفتح العجلة التالتة",
+          "English": "30 points to unlock the 3rd wheel"
+        },
+        "content/loyalty/wheel": {
+          "Arabic": "العجلة",
+          "English": "Wheel"
+        },
+        "content/loyalty/gift-name": {
+          "Arabic": "شنطة بادي",
+          "English": "Badi bag"
+        },
+        "content/loyalty/product-50": {
+          "Arabic": "بادي 50 كيلو",
+          "English": "Badi 50 kg"
+        },
+        "content/loyalty/product-100": {
+          "Arabic": "بادي 100 كيلو",
+          "English": "Badi 100 kg"
+        },
+        "content/loyalty/points-added": {
+          "Arabic": "تم إضافة 4 نقاط",
+          "English": "4 points added"
+        },
+        "content/loyalty/congrats": {
+          "Arabic": "مبروك كسبت!",
+          "English": "Congrats, you won!"
+        },
+        "content/loyalty/scan-hint": {
+          "Arabic": "وجّه الكاميرا على كود الشكارة",
+          "English": "Point the camera at the sack code"
+        },
+        "content/loyalty/earned": {
+          "Arabic": "نقاط مكتسبة",
+          "English": "Points earned"
+        },
+        "content/loyalty/redeemed": {
+          "Arabic": "هدية مستلمة",
+          "English": "Gift redeemed"
+        },
+        "content/loyalty/cycle": {
+          "Arabic": "الدورة",
+          "English": "Cycle"
+        },
+        "content/greeting/evening": {
+          "Arabic": "مساء الخير",
+          "English": "Good evening"
+        },
+        "content/greeting/morning": {
+          "Arabic": "صباح الخير",
+          "English": "Good morning"
+        },
+        "content/sample/person": {
+          "Arabic": "أحمد محمود",
+          "English": "Ahmed Mahmoud"
+        },
+        "content/sample/merchant": {
+          "Arabic": "محل الأمانة للأعلاف",
+          "English": "Al-Amana Feed Store"
+        },
+        "content/sample/address": {
+          "Arabic": "المنصورة، الدقهلية",
+          "English": "Mansoura, Dakahlia"
+        },
+        "content/sample/title": {
+          "Arabic": "عنوان القسم",
+          "English": "Section title"
+        },
+        "content/sample/body": {
+          "Arabic": "وصف قصير يوضح المحتوى للمستخدم بشكل واضح.",
+          "English": "A short description that explains the content clearly."
+        },
+        "content/sample/option": {
+          "Arabic": "اختيار",
+          "English": "Option"
+        },
+        "content/sample/date": {
+          "Arabic": "26 نوفمبر 2026",
+          "English": "26 Nov 2026"
+        },
+        "content/sample/time": {
+          "Arabic": "10:30 ص",
+          "English": "10:30 AM"
+        },
+        "content/state/empty-title": {
+          "Arabic": "مفيش حاجة هنا لسه",
+          "English": "Nothing here yet"
+        },
+        "content/state/empty-body": {
+          "Arabic": "أول ما يحصل نشاط هيظهر هنا.",
+          "English": "Activity will show up here."
+        },
+        "content/state/error-title": {
+          "Arabic": "حصلت مشكلة",
+          "English": "Something went wrong"
+        },
+        "content/state/error-body": {
+          "Arabic": "اتأكد من النت وحاول تاني.",
+          "English": "Check your connection and try again."
+        },
+        "content/state/offline-title": {
+          "Arabic": "أنت غير متصل",
+          "English": "You are offline"
+        },
+        "content/state/offline-body": {
+          "Arabic": "هنرفع البيانات أول ما النت يرجع",
+          "English": "We will sync when you are back online"
+        },
+        "content/state/permission-camera": {
+          "Arabic": "محتاجين إذن الكاميرا",
+          "English": "Camera access needed"
+        },
+        "content/state/permission-location": {
+          "Arabic": "محتاجين إذن الموقع",
+          "English": "Location access needed"
+        },
+        "content/state/no-requests": {
+          "Arabic": "مفيش طلبات معلّقة",
+          "English": "No pending requests"
+        },
+        "content/state/loading": {
+          "Arabic": "جاري التحميل",
+          "English": "Loading"
+        },
+        "content/state/end-of-list": {
+          "Arabic": "وصلت لآخر القائمة",
+          "English": "You have reached the end"
+        },
+        "content/kpi/visits-today": {
+          "Arabic": "زيارات النهارده",
+          "English": "Visits today"
+        },
+        "content/kpi/online-now": {
+          "Arabic": "متصل الآن",
+          "English": "Online now"
+        },
+        "content/kpi/coded": {
+          "Arabic": "تجار مكوّدين",
+          "English": "Coded merchants"
+        },
+        "content/kpi/target": {
+          "Arabic": "التارجت",
+          "English": "Target"
+        },
+        "content/kpi/work-time": {
+          "Arabic": "وقت الشغل",
+          "English": "Work time"
+        },
+        "content/kpi/distance": {
+          "Arabic": "المسافة",
+          "English": "Distance"
+        },
+        "content/toast/success": {
+          "Arabic": "تم الحفظ بنجاح",
+          "English": "Saved successfully"
+        },
+        "content/toast/error": {
+          "Arabic": "ماقدرناش نحفظ، حاول تاني",
+          "English": "Could not save, try again"
+        },
+        "content/tab/marketing": {
+          "Arabic": "تسويق",
+          "English": "Marketing"
+        },
+        "content/tab/sales": {
+          "Arabic": "مبيعات",
+          "English": "Sales"
+        },
+        "content/tab/today": {
+          "Arabic": "النهارده",
+          "English": "Today"
+        },
+        "content/tab/week": {
+          "Arabic": "الأسبوع",
+          "English": "Week"
+        },
+        "content/tab/month": {
+          "Arabic": "الشهر",
+          "English": "Month"
+        },
+        "content/tab/map": {
+          "Arabic": "خريطة",
+          "English": "Map"
+        },
+        "content/tab/list": {
+          "Arabic": "قائمة",
+          "English": "List"
+        },
+        "content/role/promoter": {
+          "Arabic": "مندوب تسويق",
+          "English": "Marketing rep"
+        },
+        "content/role/marketing-supervisor": {
+          "Arabic": "مشرف تسويق",
+          "English": "Marketing supervisor"
+        },
+        "content/role/sales-rep": {
+          "Arabic": "مندوب مبيعات",
+          "English": "Sales rep"
+        },
+        "content/role/sales-supervisor": {
+          "Arabic": "مشرف مبيعات",
+          "English": "Sales supervisor"
+        },
+        "content/role/manager": {
+          "Arabic": "مدير",
+          "English": "Manager"
+        },
+        "content/role/head": {
+          "Arabic": "مدير عام",
+          "English": "General manager"
+        },
+        "content/step/merchant": {
+          "Arabic": "التاجر",
+          "English": "Merchant"
+        },
+        "content/step/location": {
+          "Arabic": "الموقع",
+          "English": "Location"
+        },
+        "content/step/photos": {
+          "Arabic": "الصور",
+          "English": "Photos"
+        },
+        "content/step/review": {
+          "Arabic": "المراجعة",
+          "English": "Review"
+        },
+        "content/unit/km": {
+          "Arabic": "كم",
+          "English": "km"
+        },
+        "content/unit/kg": {
+          "Arabic": "كيلو",
+          "English": "kg"
+        }
+      }
+    }
+  }
+}

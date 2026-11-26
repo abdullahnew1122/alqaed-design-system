@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+<div style={{ display: 'flex', alignItems: 'center', gap: 24, padding: '32px', borderRadius: 24, background: 'linear-gradient(135deg,#f4a126 0%,#f6bc1a 50%,#fff101 100%)', color: '#141210', marginBottom: 32 }}>
+  <img src="./logo.svg" alt="القائد" style={{ height: 96 }} />
+  <div>
+    <h1 style={{ margin: 0, fontSize: 40, fontWeight: 800, fontFamily: 'Shubbak, Outfit, sans-serif' }}>القائد · Al-Qaed UI</h1>
+    <p style={{ margin: '8px 0 0', fontSize: 18 }}>Arabic-first design system for the Al-Qaed super-app — loyalty, marketing and sales, in one code base.</p>
+  </div>
+</div>
+
+## What's inside
+
+| Layer | What you get |
+|---|---|
+| **Foundations** | Colors, typography (Shubbak + Outfit), spacing, radius, elevation, motion, icons — generated from **506 Figma variables** |
+| **Components** | Actions, forms, selection, data display, feedback, navigation, overlays — built on **React Aria** for keyboard, screen-reader and RTL behaviour |
+| **Al-Qaed** | Loyalty (points hero, lucky wheel, scanner, gifts), field ops (merchant, shift, visits, approvals), map & tracking, dashboards |
+| **Templates** | Full screens: client home, promoter home, sales manager dashboard, login, approvals, empty states |
+
+## Use the toolbar
+
+Every story and docs page reacts to four switches at the top of the canvas:
+
+- **Brand** — `Loyalty` (gold), `Marketing` (gold + ink app bar), `Sales` (green). Same component, different mood.
+- **Theme** — `Light` / `Dark`.
+- **Language** — `العربية` (RTL) / `English` (LTR). Copy comes from the Figma **Language** collection, so strings switch too.
+- **Viewport** — Android 360, iPhone 390, Pro Max 430, tablet and desktop.
+
+Each component page has **Docs** (description, live preview, code, props table), a **Playground** with controls, state matrices, and **interaction tests** (the *Interactions* panel). The **Accessibility** panel runs axe on every story.
+
+## Source of truth
+
+- Figma: [new-elqaed](https://www.figma.com/design/g8YWL2owrkBFCxFNxszm7t/new-elqaed) — 5 variable collections, 22 text styles, 95 component sets.
+- Code: `tokens/figma-variables.json` → `npm run tokens` → CSS variables `--aq-*` + Tailwind v4 theme.
+
+## Design rules baked into the code
+
+- Text on gold is **always ink** (10.8:1). White on `#F6BC1A` never ships.
+- Every digit is **Outfit, Western, tabular** — phone numbers and codes are LTR runs inside RTL.
+- One **Primary** button per screen; 48px minimum touch target.
+- Offline is **grey**, not red. Warnings are **burnt orange**, never brand gold.
+- Every list has **empty, loading, error and offline** designs.

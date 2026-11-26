@@ -1,0 +1,62 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting Started" />
+
+# Getting started
+
+**Stack:** React 19 · Tailwind CSS v4 · React Aria Components · tailwind-variants · Storybook 10. (The production app framework is still being confirmed; the components are plain React and work in Vite, Next.js or a React Native web shell.)
+
+## Install & run
+
+<Source language="bash" dark code={`git clone https://github.com/abdullahnew1122/alqaed-design-system
+cd alqaed-design-system
+npm install
+npm run storybook        # http://localhost:6006
+npm run build-storybook  # static site in storybook-static/
+npm test                 # interaction + a11y tests (Vitest browser mode)`} />
+
+## Wrap your app
+
+<Source language="tsx" dark code={`import '@alqaed/ui/styles/global.css';
+import { AlQaedProvider, Button, PointsHero } from '@alqaed/ui';
+
+export default function App() {
+  return (
+    <AlQaedProvider brand="loyalty" theme="light" locale="ar">
+      <PointsHero balance={1370} cyclePoints={140} />
+      <Button>تأكيد</Button>
+    </AlQaedProvider>
+  );
+}`} />
+
+`AlQaedProvider` sets `data-brand`, `data-theme`, `lang` and `dir` on one element. Every token is a CSS variable, so nesting a provider re-themes just that subtree.
+
+## Tokens in Tailwind
+
+<Source language="tsx" dark code={`<div className="bg-surface text-fg-primary rounded-xl p-6 shadow-card">
+  <h2 className="type-title-lg">عنوان</h2>
+  <p className="type-body-sm text-fg-secondary">وصف</p>
+  <span className="bg-accent text-fg-on-accent">ذهبي أو أخضر حسب البراند</span>
+</div>`} />
+
+| Figma group | Tailwind | Example |
+|---|---|---|
+| `bg/*` | `bg-{name}` | `bg-canvas`, `bg-surface`, `bg-muted` |
+| `text/*` | `text-fg-{name}` | `text-fg-primary`, `text-fg-link` |
+| `border/*` | `border-line-{name}` | `border-line-default` |
+| `accent/*` | `bg-accent`, `bg-accent-soft` … | brand-driven |
+| `status/*`, `merchant/*`, `map/*` | `bg-status-positive-soft` … | |
+| Text styles | `type-{style}` | `type-display-number`, `type-body-md` |
+| Effect styles | `shadow-card`, `shadow-sheet` … | |
+
+## Updating tokens from Figma
+
+1. Export variables from Figma file `g8YWL2owrkBFCxFNxszm7t` into `tokens/figma-variables.json` (same shape: collection → modes → variables).
+2. `npm run tokens` regenerates `src/styles/tokens.css`, `src/i18n/strings.generated.ts` and the docs data.
+3. Open a PR — Vercel builds a preview Storybook for review.
+
+## RTL rules
+
+- Use logical utilities: `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`.
+- Directional icons get `rtl-mirror`.
+- Wrap numbers that must stay LTR (phones, codes) in `<bdi dir="ltr">`.

@@ -1,0 +1,28 @@
+import { create } from 'storybook/theming/create';
+
+export const alqaedTheme = create({
+  base: 'light',
+  brandTitle: 'Al-Qaed Design System · القائد',
+  brandUrl: 'https://github.com/abdullahnew1122/alqaed-design-system',
+  brandImage: './logo.svg',
+  brandTarget: '_blank',
+  colorPrimary: '#f6bc1a',
+  colorSecondary: '#a86608',
+  appBg: '#fbf9f4',
+  appContentBg: '#ffffff',
+  appPreviewBg: '#f7f3ea',
+  appBorderColor: '#e9e3d5',
+  appBorderRadius: 12,
+  textColor: '#141210',
+  textMutedColor: '#5c5547',
+  barTextColor: '#5c5547',
+  barSelectedColor: '#8a5300',
+  barHoverColor: '#8a5300',
+  barBg: '#ffffff',
+  inputBg: '#ffffff',
+  inputBorder: '#d6cfbf',
+  inputTextColor: '#141210',
+  inputBorderRadius: 10,
+  fontBase: '"Outfit Variable", "Outfit", system-ui, sans-serif',
+  fontCode: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+});
