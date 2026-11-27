@@ -6,7 +6,7 @@ import { MoreVertical, Share2 } from 'lucide-react';
 import { AppBar, StatusBar, PageHeader, PaginationDots } from './AppShell';
 import { BottomNav, NavItem } from './BottomNav';
 import { Tabs } from './Tabs';
-import { Stepper } from './Stepper';
+import { Stepper, StepItem } from './Stepper';
 import { IconButton } from '../actions/IconButton';
 import { Section, Stack, Phone } from '../../stories/helpers';
 import { useT } from '../../i18n';
@@ -34,4 +34,16 @@ export const StepperStory: Story = {
       </Stack>
     );
   },
+};
+
+export const StepItems: Story = {
+  name: 'Step item (Done / Current / Upcoming / Error)',
+  render: () => (
+    <ol className="flex gap-6 rounded-xl bg-surface p-4">
+      <StepItem index={1} label="Done" state="done" />
+      <StepItem index={2} label="Current" state="current" />
+      <StepItem index={3} label="Upcoming" state="upcoming" />
+      <StepItem index={4} label="Error" state="error" />
+    </ol>
+  ),
 };

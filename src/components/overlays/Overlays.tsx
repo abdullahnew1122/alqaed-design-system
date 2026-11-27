@@ -198,3 +198,12 @@ export function Tooltip({ content, children, placement = 'top', delay = 300 }: T
     </TooltipTrigger>
   );
 }
+
+/** Dimmed backdrop behind sheets and dialogs (`bg-scrim`: 48% black light / 64% dark). Figma: `Scrim`. */
+export function Scrim({ className, children, onPress }: { className?: string; children?: ReactNode; onPress?: () => void }) {
+  return (
+    <div className={cn('absolute inset-0 flex items-end bg-scrim', className)} onClick={(e) => { if (e.target === e.currentTarget) onPress?.(); }}>
+      {children}
+    </div>
+  );
+}
