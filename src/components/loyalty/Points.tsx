@@ -50,7 +50,7 @@ export function PointsHero({ balance, cyclePoints, cycleTarget = 200, cycleNumbe
       <HeroDecor />
       <div className="relative flex items-center justify-between">
         <span className="type-body-sm font-bold">{t('loyalty/your-points')}</span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-white/64 px-3 py-1 type-caption-md font-bold">
+        <span className="inline-flex items-center gap-1 rounded-full hero-chip px-3 py-1 type-caption-md font-bold">
           <Disc3 className="size-4" />{t('loyalty/cycle')}
           <span className="aq-num font-medium">{cycleNumber ?? `${unlocked}/${wheels}`}</span>
         </span>
@@ -63,13 +63,13 @@ export function PointsHero({ balance, cyclePoints, cycleTarget = 200, cycleNumbe
         {Array.from({ length: wheels }).map((_, i) => {
           const fill = Math.max(0, Math.min(1, (pts - i * step) / step));
           return (
-            <span key={i} className="h-2 flex-1 overflow-hidden rounded-[5px] bg-black/12">
-              <span className="block h-full rounded-[5px] bg-inverse transition-[width] duration-500" style={{ width: `${fill * 100}%` }} />
+            <span key={i} className="h-2 flex-1 overflow-hidden rounded-[5px] bg-current/15">
+              <span className="block h-full rounded-[5px] bg-current transition-[width] duration-500" style={{ width: `${fill * 100}%` }} />
             </span>
           );
         })}
       </div>
-      <div className="relative flex items-center gap-2 rounded-full bg-white/64 px-3 py-2">
+      <div className="relative flex items-center gap-2 rounded-full hero-chip px-3 py-2">
         <Disc3 aria-hidden className="size-[18px] shrink-0" />
         <span className={cn('type-body-sm', remaining <= 30 && !complete && 'font-bold')}>{message}</span>
       </div>

@@ -59,7 +59,7 @@ const preview: Preview = {
     backgrounds: { disable: true },
     options: {
       storySort: {
-        order: ['Introduction', 'Getting Started', 'Foundations', ['Colors', 'Typography', 'Spacing & Radius', 'Elevation', 'Motion', 'Iconography', 'Tokens'], 'Components', ['Actions', 'Forms', 'Selection', 'Data Display', 'Feedback', 'Navigation', 'Overlays'], 'Al-Qaed', ['App Patterns', 'Loyalty', 'Field Ops', 'Map & Tracking', 'Dashboards'], 'Templates'],
+        order: ['Introduction', 'Getting Started', 'Foundations', ['Colors', 'Typography', 'Spacing & Radius', 'Elevation', 'Motion', 'Iconography', 'Tokens'], 'Components', ['Actions', 'Forms', 'Selection', 'Data Display', 'Feedback', 'Navigation', 'Overlays'], 'Al-Qaed', ['App Patterns', 'Loyalty', 'Field Ops', 'Map & Tracking', 'Dashboards'], 'Templates', ['Loyalty App', 'Marketing App', 'Sales App']],
       },
     },
     docs: { theme: alqaedTheme, codePanel: true, source: { type: 'dynamic', excludeDecorators: true } },

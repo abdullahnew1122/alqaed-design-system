@@ -76,15 +76,15 @@ export function SummaryHero({ title, value, unit, chip, progress, note, actionLa
       <HeroDecor />
       <div className="relative flex items-center justify-between gap-2">
         <span className="type-body-md font-bold">{title}</span>
-        {chip && <span className="rounded-full bg-white/64 px-2.5 py-1 type-caption-md font-bold">{chip}</span>}
+        {chip && <span className="rounded-full hero-chip px-2.5 py-1 type-caption-md font-bold">{chip}</span>}
       </div>
       <div className="relative flex items-baseline gap-2">
         <span className="aq-num type-display-number">{value}</span>
         {unit && <span className="type-title-md font-bold">{unit}</span>}
       </div>
       {progress !== undefined && (
-        <span className="relative h-2 overflow-hidden rounded-[5px] bg-black/12" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={typeof title === 'string' ? title : 'progress'}>
-          <span className="block h-full rounded-[5px] bg-inverse" style={{ width: `${Math.min(1, progress) * 100}%` }} />
+        <span className="relative h-2 overflow-hidden rounded-[5px] bg-current/15" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={typeof title === 'string' ? title : 'progress'}>
+          <span className="block h-full rounded-[5px] bg-current" style={{ width: `${Math.min(1, progress) * 100}%` }} />
         </span>
       )}
       {note && <p className="relative type-body-sm">{note}</p>}

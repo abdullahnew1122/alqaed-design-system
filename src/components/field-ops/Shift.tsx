@@ -47,7 +47,7 @@ export function ShiftCard({ state, elapsed = 0, distanceKm = 0, visits = 0, targ
       <HeroDecor />
       <div className="relative flex items-center justify-between">
         <span className="type-body-sm font-bold">{t('kpi/work-time')}</span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/64 px-2.5 py-1 type-caption-md font-bold">
+        <span className="inline-flex items-center gap-1.5 rounded-full hero-chip px-2.5 py-1 type-caption-md font-bold">
           <span className={cn('size-2 rounded-full', state === 'on' ? 'bg-presence-online ring-2 ring-status-positive-soft' : state === 'paused' ? 'bg-presence-idle' : 'bg-presence-offline')} />
           {state === 'on' ? t('status/online') : state === 'paused' ? (locale === 'ar' ? 'استراحة' : 'Paused') : t('status/offline')}
         </span>

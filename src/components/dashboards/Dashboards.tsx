@@ -29,7 +29,7 @@ export function KPICard({ label, value, delta, suffix, target, spark = [3, 5, 4,
           </span>
         )}
       </div>
-      <span className="aq-num type-number-xl font-extrabold text-fg-primary">
+      <span dir="ltr" className="aq-num self-start type-number-xl font-extrabold text-fg-primary">
         {formatNumber(value, locale)}{suffix && <span className="type-number-md text-fg-secondary">{suffix}</span>}
         {target !== undefined && <span className="type-number-md text-fg-muted">/{formatNumber(target, locale)}</span>}
       </span>
