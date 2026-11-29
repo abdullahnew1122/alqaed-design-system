@@ -9,7 +9,7 @@ import { Tabs } from './Tabs';
 import { Stepper } from './Stepper';
 import { IconButton } from '../actions/IconButton';
 import { Section, Stack, Phone } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 import { Home } from 'lucide-react';
 
 const meta = {
@@ -29,7 +29,7 @@ export const BottomNavigation: Story = {
         <Section title="Loyalty · scan FAB"><BottomNav app="loyalty" active={a} onChange={setA} /></Section>
         <Section title="Field · new visit FAB"><BottomNav app="field" active={1} /></Section>
         <Section title="Manager · no FAB"><BottomNav app="manager" active={2} /></Section>
-        <Section title="Nav item"><div className="flex w-60 bg-nav-bg"><NavItem icon={<Home />} label="الرئيسية" isActive /><NavItem icon={<Home />} label="الرئيسية" badge={4} /></div></Section>
+        <Section title="Nav item"><div className="flex w-60 bg-nav-bg"><NavItem icon={<Home />} label={sx('الرئيسية')} isActive /><NavItem icon={<Home />} label={sx('الرئيسية')} badge={4} /></div></Section>
       </Stack>
     );
   },

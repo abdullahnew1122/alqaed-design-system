@@ -2,7 +2,7 @@ import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { KPICard, ChartCard, TeamMemberRow, LeaderboardRow, NotificationItem, FilterBar, ScopeSwitcher, QueueHeader } from './Dashboards';
 import { Section, Stack, Phone } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Al-Qaed/Dashboards/Filters & Scope',
@@ -17,7 +17,7 @@ export const Filters: Story = {
     <Phone>
       <Stack className="gap-4">
         <FilterBar />
-        <FilterBar active={['قيد المراجعة', 'T2', '5 كم']} />
+        <FilterBar active={[sx('قيد المراجعة'), 'T2', sx('5 كم')]} />
         <ScopeSwitcher />
         <QueueHeader count={5} />
       </Stack>

@@ -10,7 +10,7 @@ import { Switch } from '../selection/Switch';
 import { Link } from '../actions/Link';
 import { Button } from '../actions/Button';
 import { Section, Stack, Row, Cell } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Data Display/Badge',

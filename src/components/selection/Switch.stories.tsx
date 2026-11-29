@@ -10,7 +10,7 @@ import { Slider } from './Slider';
 import { SegmentedControl } from './SegmentedControl';
 import { ChipGroup } from './Chip';
 import { Section, Stack, Row } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Selection/Switch',
@@ -23,8 +23,8 @@ export const Switches: StoryObj<typeof Switch> = {
   name: 'Switch',
   render: () => (
     <Stack className="gap-1">
-      <Switch>الإشعارات</Switch>
-      <Switch defaultSelected>متصل الآن</Switch>
+      <Switch>{sx('الإشعارات')}</Switch>
+      <Switch defaultSelected>{sx('متصل الآن')}</Switch>
       <Switch size="sm" defaultSelected>Small</Switch>
       <Switch isDisabled>Disabled</Switch>
       <Switch isDisabled defaultSelected>Disabled + on</Switch>

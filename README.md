@@ -14,7 +14,7 @@ npm test                 # every story as an interaction + accessibility test (C
 npm run typecheck
 ```
 
-The Storybook toolbar has toggles for **Brand** (Loyalty / Promoter / Agri), **Theme** (light / dark), **Language** (عربي / English, which also flips direction) and **Viewport** (360 · 390 · 430 · tablet · desktop).
+The Storybook toolbar has toggles for **Brand** (Loyalty / Promoter / Agri), **Theme** (light / dark), **Language** (English by default; switch to عربي to flip to RTL) and **Viewport** (360 · 390 · 430 · tablet · desktop).
 
 ## Tokens
 

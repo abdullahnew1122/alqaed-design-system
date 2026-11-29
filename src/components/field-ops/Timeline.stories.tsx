@@ -10,7 +10,7 @@ import { TextField } from '../forms/TextField';
 import { Button } from '../actions/Button';
 import { RadioGroup, RadioCard } from '../selection/Radio';
 import { Section, Stack, Row, Phone } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 import { Store, Warehouse, Tractor } from 'lucide-react';
 
 const meta = {
@@ -26,10 +26,10 @@ export const MerchantTimeline: Story = {
   render: () => (
     <div className="rounded-xl bg-surface p-6">
       <Timeline items={[
-        { state: 'done', title: 'تم التسجيل', time: '20/11 · 09:10' },
-        { state: 'done', title: 'زيارة أولى', time: '22/11 · 12:30' },
-        { state: 'current', title: 'طلب تكويد قيد المراجعة', time: '26/11 · 10:30' },
-        { state: 'upcoming', title: 'اعتماد / رفض' },
+        { state: 'done', title: sx('تم التسجيل'), time: '20/11 · 09:10' },
+        { state: 'done', title: sx('زيارة أولى'), time: '22/11 · 12:30' },
+        { state: 'current', title: sx('طلب تكويد قيد المراجعة'), time: '26/11 · 10:30' },
+        { state: 'upcoming', title: sx('اعتماد / رفض') },
       ]} />
     </div>
   ),

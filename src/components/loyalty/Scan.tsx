@@ -1,6 +1,6 @@
 import { CheckCircle2, XCircle, Zap, AlertTriangle, Copy } from 'lucide-react';
 import { cn } from '../../lib/cn';
-import { useT, useLocale } from '../../i18n';
+import { useT, useLocale, sx } from '../../i18n';
 import { Button } from '../actions/Button';
 
 export type ScanState = 'scanning' | 'valid' | 'invalid';
@@ -42,7 +42,7 @@ export function ScanResult({ result, points = 4, onConfirm, onRetry, className }
   const cfg = {
     success: { icon: <CheckCircle2 />, tone: 'bg-status-positive-soft text-status-positive-solid', title: t('loyalty/points-added'), body: t('loyalty/product-50') },
     'already-scanned': { icon: <Copy />, tone: 'bg-status-warning-soft text-status-warning-solid', title: ar ? 'الكود ده اتمسح قبل كده' : 'This code was already scanned', body: ar ? 'كل كود بيتمسح مرة واحدة بس.' : 'Each code can be scanned only once.' },
-    invalid: { icon: <AlertTriangle />, tone: 'bg-status-negative-soft text-status-negative-solid', title: ar ? 'الكود مش صحيح' : 'Invalid code', body: t('state/error-body') },
+    invalid: { icon: <AlertTriangle />, tone: 'bg-status-negative-soft text-status-negative-solid', title: ar ? sx('الكود مش صحيح') : 'Invalid code', body: t('state/error-body') },
   }[result];
   return (
     <div className={cn('flex flex-col items-center gap-3 rounded-xl bg-surface p-6 text-center', className)}>

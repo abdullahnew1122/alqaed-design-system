@@ -8,6 +8,7 @@ import { ScanFrame, ScanResult } from './Scan';
 import { TransactionRow, GiftCard, GiftQR, Celebration } from './Rewards';
 import { Button } from '../actions/Button';
 import { Section, Stack, Row, Phone } from '../../stories/helpers';
+import { sx } from '../../i18n';
 
 const meta = {
   title: 'Al-Qaed/Loyalty/Transaction Row',
@@ -22,10 +23,10 @@ export const Transactions: Story = {
   render: () => (
     <Stack className="gap-2">
       <TransactionRow type="earn" points={4} date="26/11 · 10:30" />
-      <TransactionRow type="earn" points={8} subtitle="بادي 100 كيلو" date="25/11" />
-      <TransactionRow type="redeem" points={200} subtitle="لف العجلة" date="24/11" />
+      <TransactionRow type="earn" points={8} subtitle={sx('بادي 100 كيلو')} date="25/11" />
+      <TransactionRow type="redeem" points={200} subtitle={sx('لف العجلة')} date="24/11" />
       <TransactionRow type="gift" points={0} date="20/11" />
-      <TransactionRow type="pending-sync" points={4} date="الآن" />
+      <TransactionRow type="pending-sync" points={4} date={sx('الآن')} />
     </Stack>
   ),
 };

@@ -3,7 +3,7 @@ import { expect, userEvent, within, fn } from 'storybook/test';
 import { User, Store } from 'lucide-react';
 import { TextField } from './TextField';
 import { Section, Stack } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Forms/Text Field',
@@ -19,9 +19,9 @@ export const Playground: Story = {
   args: { startContent: <User /> },
   play: async ({ canvasElement, args }) => {
     const input = within(canvasElement).getByRole('textbox');
-    await userEvent.type(input, 'أحمد');
-    await expect(input).toHaveValue('أحمد');
-    await expect(args.onChange).toHaveBeenLastCalledWith('أحمد');
+    await userEvent.type(input, sx('أحمد'));
+    await expect(input).toHaveValue(sx('أحمد'));
+    await expect(args.onChange).toHaveBeenLastCalledWith(sx('أحمد'));
   },
 };
 

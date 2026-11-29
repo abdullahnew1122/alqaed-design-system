@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 import { TrendingUp, TrendingDown, Minus, Crown, Gift, FileCheck2, Coins, Info, SlidersHorizontal, ChevronDown, Users, Store } from 'lucide-react';
 import { cn } from '../../lib/cn';
-import { useT, useLocale, formatNumber } from '../../i18n';
+import { useT, useLocale, formatNumber, sx } from '../../i18n';
 import { Avatar } from '../data-display/Avatar';
 import { PresenceDot } from '../map/Map';
 
@@ -44,7 +44,7 @@ export interface ChartCardProps { title: ReactNode; type?: 'bar' | 'line' | 'don
 /** Simple charts with a screen-reader table. Figma: `Chart Card` (Bar / Line / Donut). */
 export function ChartCard({ title, type = 'bar', data, className }: ChartCardProps) {
   const { locale } = useLocale();
-  const days = locale === 'ar' ? ['سبت', 'أحد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة'] : ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  const days = locale === 'ar' ? [sx('سبت'), sx('أحد'), sx('اتنين'), sx('تلات'), sx('أربع'), sx('خميس'), sx('جمعة')] : ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
   const d = data ?? days.map((l, i) => ({ label: l, value: [12, 18, 9, 22, 16, 25, 14][i] }));
   const max = Math.max(...d.map((x) => x.value));
   const palette = ['var(--aq-accent-solid)', 'var(--aq-neutral-900)', 'var(--aq-green-500)', 'var(--aq-orange-500)', 'var(--aq-blue-500)'];

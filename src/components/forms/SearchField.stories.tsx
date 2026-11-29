@@ -13,7 +13,7 @@ import { OTPInput } from './OTPInput';
 import { NumberStepper } from './NumberStepper';
 import { Button } from '../actions/Button';
 import { Section, Stack } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Forms/Search Field',
@@ -27,13 +27,13 @@ export const Search: Story = {
   render: () => (
     <Stack className="gap-5">
       <SearchField />
-      <SearchField defaultValue="محل الأمانة للأعلاف" />
-      <SearchField isLoading defaultValue="الأمانة" />
+      <SearchField defaultValue={sx('محل الأمانة للأعلاف')} />
+      <SearchField isLoading defaultValue={sx('الأمانة')} />
     </Stack>
   ),
   play: async ({ canvasElement }) => {
     const [box] = within(canvasElement).getAllByRole('searchbox');
-    await userEvent.type(box, 'بادي');
+    await userEvent.type(box, sx('بادي'));
     await userEvent.keyboard('{Escape}');
     await expect(box).toHaveValue('');
   },

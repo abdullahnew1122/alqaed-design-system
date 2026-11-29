@@ -10,7 +10,7 @@ import { Slider } from './Slider';
 import { SegmentedControl } from './SegmentedControl';
 import { ChipGroup } from './Chip';
 import { Section, Stack, Row } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Selection/Checkbox',
@@ -40,7 +40,7 @@ export const States: Story = {
       <Checkbox {...args} isInvalid>Invalid</Checkbox>
       <Checkbox {...args} isDisabled>Disabled</Checkbox>
       <Checkbox {...args} isDisabled defaultSelected>Disabled + on</Checkbox>
-      <Checkbox {...args} description="هتوصلك رسالة على الموبايل عند كل هدية">مع وصف</Checkbox>
+      <Checkbox {...args} description={sx('هتوصلك رسالة على الموبايل عند كل هدية')}>{sx('مع وصف')}</Checkbox>
       <Checkbox {...args} size="sm">Small</Checkbox>
     </Stack>
   ),
@@ -49,12 +49,12 @@ export const States: Story = {
 export const CheckList: Story = {
   name: 'Check list (group + select all)',
   render: function R() {
-    const all = ['بادي 50 كيلو', 'بادي 100 كيلو', 'علف تسمين', 'علف بادي ناعم'];
-    const [sel, setSel] = useState<string[]>(['بادي 50 كيلو']);
+    const all = [sx('بادي 50 كيلو'), sx('بادي 100 كيلو'), sx('علف تسمين'), sx('علف بادي ناعم')];
+    const [sel, setSel] = useState<string[]>([sx('بادي 50 كيلو')]);
     return (
       <div className="flex max-w-[358px] flex-col rounded-xl bg-surface p-4">
-        <Checkbox isSelected={sel.length === all.length} isIndeterminate={sel.length > 0 && sel.length < all.length} onChange={(v) => setSel(v ? all : [])} className="border-b border-line-subtle font-bold">اختيار الكل</Checkbox>
-        <CheckboxGroup aria-label="المنتجات" value={sel} onChange={setSel}>
+        <Checkbox isSelected={sel.length === all.length} isIndeterminate={sel.length > 0 && sel.length < all.length} onChange={(v) => setSel(v ? all : [])} className="border-b border-line-subtle font-bold">{sx('اختيار الكل')}</Checkbox>
+        <CheckboxGroup aria-label={sx('المنتجات')} value={sel} onChange={setSel}>
           {all.map((p) => <Checkbox key={p} value={p}>{p}</Checkbox>)}
         </CheckboxGroup>
       </div>

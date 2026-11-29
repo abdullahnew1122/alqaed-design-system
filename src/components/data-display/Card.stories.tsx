@@ -10,7 +10,7 @@ import { Switch } from '../selection/Switch';
 import { Link } from '../actions/Link';
 import { Button } from '../actions/Button';
 import { Section, Stack, Row, Cell } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Data Display/Card',
@@ -47,7 +47,7 @@ export const Headers: StoryObj<typeof SectionHeader> = {
         <SectionHeader title={t('sample/title')} action={<Link href="#" size="sm">{t('action/view-all')}</Link>} />
         <Card>
           <KeyValueRow label={t('field/phone')} value={<bdi dir="ltr">+20 101 234 5678</bdi>} numeric />
-          <KeyValueRow label={t('field/governorate')} value="الدقهلية" />
+          <KeyValueRow label={t('field/governorate')} value={sx('الدقهلية')} />
           <KeyValueRow label={t('field/merchant-type')} value="T2" />
           <KeyValueRow label={t('loyalty/your-points')} value="1,370" numeric />
           <Button variant="secondary" size="sm">{t('action/edit')}</Button>

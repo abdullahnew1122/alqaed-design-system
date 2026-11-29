@@ -1,9 +1,10 @@
 import { Slider as AriaSlider, SliderTrack, SliderThumb, SliderOutput, Label, type SliderProps as AriaSliderProps } from 'react-aria-components';
 import { cn } from '../../lib/cn';
+import { sx } from '../../i18n';
 
 export interface SliderProps extends Omit<AriaSliderProps<number>, 'className'> {
   label?: string;
-  /** Unit appended to the value, e.g. "كم". */
+  /** Unit appended to the value, e.g. 'كم'. */
   unit?: string;
   className?: string;
 }

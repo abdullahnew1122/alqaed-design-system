@@ -2,14 +2,18 @@ import type { Preview, Decorator } from '@storybook/react-vite';
 import { useEffect } from 'react';
 import { AlQaedProvider, type Brand, type ColorMode } from '../src/provider/AlQaedProvider';
 import type { Locale } from '../src/i18n';
+import { setSampleLocale, sx } from '../src/i18n/sample';
 import { alqaedTheme } from './theme';
 import '../src/styles/global.css';
 
 const withAlQaed: Decorator = (Story, ctx) => {
   const brand = (ctx.globals.brand ?? 'loyalty') as Brand;
   const theme = (ctx.globals.theme ?? 'light') as ColorMode;
-  const locale = (ctx.globals.locale ?? 'ar') as Locale;
+  const locale = (ctx.globals.locale ?? 'en') as Locale;
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
+  // Sample copy in story args is authored in Arabic; show it in the active language.
+  setSampleLocale(locale);
+  const args = Object.fromEntries(Object.entries(ctx.args).map(([k, v]) => [k, typeof v === 'string' ? sx(v) : v]));
   // Mirror on <html> so portalled overlays (popovers, modals, toasts) pick up the same tokens.
   useEffect(() => {
     const el = document.documentElement;
@@ -22,7 +26,7 @@ const withAlQaed: Decorator = (Story, ctx) => {
   const fullscreen = ctx.parameters.layout === 'fullscreen';
   return (
     <AlQaedProvider brand={brand} theme={theme} locale={locale} className={fullscreen ? 'min-h-screen bg-canvas' : isDocs ? 'rounded-xl bg-canvas p-6' : 'min-h-screen bg-canvas p-6'}>
-      <Story />
+      {Story({ args })}
     </AlQaedProvider>
   );
 };
@@ -52,7 +56,7 @@ const preview: Preview = {
       toolbar: { title: 'Language', icon: 'globe', dynamicTitle: true, items: [{ value: 'ar', title: 'العربية · RTL' }, { value: 'en', title: 'English · LTR' }] },
     },
   },
-  initialGlobals: { brand: 'loyalty', theme: 'light', locale: 'ar' },
+  initialGlobals: { brand: 'loyalty', theme: 'light', locale: 'en' },
   parameters: {
     layout: 'padded',
     controls: { expanded: true, sort: 'requiredFirst', matchers: { color: /(background|color)$/i, date: /Date$/i } },

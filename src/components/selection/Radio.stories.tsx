@@ -10,7 +10,7 @@ import { Slider } from './Slider';
 import { SegmentedControl } from './SegmentedControl';
 import { ChipGroup } from './Chip';
 import { Section, Stack, Row } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Selection/Radio',
@@ -56,9 +56,9 @@ export const RadioCards: StoryObj<typeof RadioGroup> = {
     const t = useT();
     return (
       <RadioGroup label={t('field/merchant-type')} orientation="horizontal" defaultValue="t3" className="max-w-[420px]">
-        <RadioCard value="t2" icon={<Store />} description="تاجر جملة">T2</RadioCard>
-        <RadioCard value="t3" icon={<Warehouse />} description="تاجر تجزئة">T3</RadioCard>
-        <RadioCard value="farm" icon={<Tractor />} description="مزرعة مباشرة">{t('merchant/farm')}</RadioCard>
+        <RadioCard value="t2" icon={<Store />} description={sx('تاجر جملة')}>T2</RadioCard>
+        <RadioCard value="t3" icon={<Warehouse />} description={sx('تاجر تجزئة')}>T3</RadioCard>
+        <RadioCard value="farm" icon={<Tractor />} description={sx('مزرعة مباشرة')}>{t('merchant/farm')}</RadioCard>
       </RadioGroup>
     );
   },

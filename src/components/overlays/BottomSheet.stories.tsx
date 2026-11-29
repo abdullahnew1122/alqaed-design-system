@@ -12,7 +12,7 @@ import { GiftQR } from '../loyalty/Rewards';
 import { ChipGroup } from '../selection/Chip';
 import { Slider } from '../selection/Slider';
 import { Section, Stack, Row } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Overlays/Bottom Sheet',
@@ -63,7 +63,7 @@ export const SheetTypes: Story = {
         <BottomSheet inline><ScanResult result="success" className="p-0" /></BottomSheet>
         <BottomSheet inline title={t('sample/merchant')}>
           <div className="flex flex-col">
-            {[[<Pencil key="a" />, t('action/edit')], [<FileCheck2 key="b" />, t('action/request-coding')], [<Share2 key="c" />, 'مشاركة']].map(([i, l], k) => (
+            {[[<Pencil key="a" />, t('action/edit')], [<FileCheck2 key="b" />, t('action/request-coding')], [<Share2 key="c" />, sx('مشاركة')]].map(([i, l], k) => (
               <button key={k} type="button" className="flex h-14 items-center gap-3 border-b border-line-subtle type-body-md [&_svg]:size-5">{i}{l}</button>
             ))}
           </div>

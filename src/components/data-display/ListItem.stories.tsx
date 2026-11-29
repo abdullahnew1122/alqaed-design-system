@@ -10,7 +10,7 @@ import { Switch } from '../selection/Switch';
 import { Link } from '../actions/Link';
 import { Button } from '../actions/Button';
 import { Section, Stack, Row, Cell } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Data Display/List Item',
@@ -30,11 +30,11 @@ export const Lists: StoryObj<typeof ListItem> = {
         <Divider type="inset" />
         <ListItem leading={<Bell />} title={t('nav/notifications')} trailing={<Switch aria-label={t('nav/notifications')} defaultSelected />} />
         <Divider type="inset" />
-        <ListItem leading={<Globe />} title="اللغة" trailing={<span className="type-body-sm text-fg-secondary">العربية</span>} onPress={() => {}} />
+        <ListItem leading={<Globe />} title={sx('اللغة')} trailing={<span className="type-body-sm text-fg-secondary">{sx('العربية')}</span>} onPress={() => {}} />
         <Divider type="inset" />
-        <ListItem leading={<Moon />} title="الوضع الليلي" subtitle="حسب إعدادات الجهاز" trailing="chevron" onPress={() => {}} />
+        <ListItem leading={<Moon />} title={sx('الوضع الليلي')} subtitle={sx('حسب إعدادات الجهاز')} trailing="chevron" onPress={() => {}} />
         <Divider type="inset" />
-        <ListItem leading={<Settings />} title="الإعدادات" trailing="chevron" onPress={() => {}} />
+        <ListItem leading={<Settings />} title={sx('الإعدادات')} trailing="chevron" onPress={() => {}} />
         <Divider />
         <ListItem leading={<LogOut className="text-status-negative-solid" />} title={<span className="text-fg-negative">{t('action/logout')}</span>} onPress={() => {}} />
       </div>

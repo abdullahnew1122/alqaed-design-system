@@ -8,6 +8,7 @@ import { ScanFrame, ScanResult } from './Scan';
 import { TransactionRow, GiftCard, GiftQR, Celebration } from './Rewards';
 import { Button } from '../actions/Button';
 import { Section, Stack, Row, Phone } from '../../stories/helpers';
+import { sx } from '../../i18n';
 
 const meta = {
   title: 'Al-Qaed/Loyalty/Points Hero',
@@ -40,7 +41,7 @@ export const LiveCountUp: Story = {
     return (
       <Stack className="gap-4">
         <PointsHero {...args} balance={b} cyclePoints={c} />
-        <Row><Button onPress={() => { setB((x) => x + 4); setC((x) => Math.min(200, x + 4)); }}>+4 نقاط</Button><PointsChip points={4} /><PointsChip points={-200} /></Row>
+        <Row><Button onPress={() => { setB((x) => x + 4); setC((x) => Math.min(200, x + 4)); }}>{sx('+4 نقاط')}</Button><PointsChip points={4} /><PointsChip points={-200} /></Row>
       </Stack>
     );
   },

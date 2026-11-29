@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type ReactNode, useState } from 'react';
 import { Store, History, Gift, QrCode, Info, MapPin, Inbox, Users } from 'lucide-react';
-import { useT, useLocale } from '../i18n';
+import { useT, useLocale, sx } from '../i18n';
 import { StatusBar, AppBar } from '../components/navigation/AppShell';
 import { BottomNav } from '../components/navigation/BottomNav';
 import { Tabs } from '../components/navigation/Tabs';
@@ -48,7 +48,7 @@ function LoyaltyHomeScreen() {
       <main className="flex flex-col gap-5 px-4 pb-6 pt-2">
         <PointsHero balance={1370} cyclePoints={170} onScan={scan} />
         <ShortcutRow>
-          <Shortcut icon={<History />} label={ar ? 'سجل النقاط' : 'Points log'} />
+          <Shortcut icon={<History />} label={ar ? sx('سجل النقاط') : 'Points log'} />
           <Shortcut icon={<Gift />} label={ar ? 'هداياي' : 'My gifts'} badge />
           <Shortcut icon={<QrCode />} label={ar ? 'كود يدوي' : 'Enter code'} />
           <Shortcut icon={<Info />} label={ar ? 'الدعم' : 'Support'} />
@@ -62,7 +62,7 @@ function LoyaltyHomeScreen() {
           <SectionHeader title={ar ? 'آخر نشاط' : 'Recent activity'} action={<Link size="sm" href="#">{t('action/view-all')}</Link>} />
           <GroupList aria-label={ar ? 'آخر نشاط' : 'Recent activity'}>
             <TransactionRow type="earn" points={4} date="26/11/2026 · 10:30" />
-            <TransactionRow type="gift" points={0} subtitle={ar ? 'عند المندوب' : 'With the rep'} date="25/11/2026 · 13:05" />
+            <TransactionRow type="gift" points={0} subtitle={ar ? sx('عند المندوب') : 'With the rep'} date="25/11/2026 · 13:05" />
             <TransactionRow type="earn" points={8} subtitle={t('loyalty/product-100')} date="24/11/2026 · 09:12" />
           </GroupList>
         </section>

@@ -13,7 +13,7 @@ import { OTPInput } from './OTPInput';
 import { NumberStepper } from './NumberStepper';
 import { Button } from '../actions/Button';
 import { Section, Stack } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Forms/Select',
@@ -27,11 +27,11 @@ export const SelectStory: Story = {
   name: 'Select',
   render: function R() {
     const t = useT();
-    const govs = ['القاهرة', 'الجيزة', 'الدقهلية', 'الشرقية', 'الغربية', 'المنوفية', 'القليوبية', 'البحيرة'].map((g) => ({ id: g, label: g }));
+    const govs = [sx('القاهرة'), sx('الجيزة'), sx('الدقهلية'), sx('الشرقية'), sx('الغربية'), sx('المنوفية'), sx('القليوبية'), sx('البحيرة')].map((g) => ({ id: g, label: g }));
     return (
       <Stack className="gap-5">
         <Select label={t('field/governorate')} options={govs} description={t('field/helper')} />
-        <Select label={t('field/governorate')} options={govs} defaultSelectedKey="الدقهلية" />
+        <Select label={t('field/governorate')} options={govs} defaultSelectedKey={sx('الدقهلية')} />
         <Select label={t('field/merchant-type')} options={[{ id: 't2', label: 'T2' }, { id: 't3', label: 'T3' }, { id: 'farm', label: t('merchant/farm') }]} isInvalid isRequired errorMessage={t('field/error')} />
         <Select label={t('field/governorate')} options={govs} isDisabled />
       </Stack>
@@ -40,8 +40,8 @@ export const SelectStory: Story = {
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getAllByRole('button')[0];
     await userEvent.click(trigger);
-    const option = await within(document.body).findByRole('option', { name: 'الجيزة' });
+    const option = await within(document.body).findByRole('option', { name: sx('الجيزة') });
     await userEvent.click(option);
-    await expect(trigger).toHaveTextContent('الجيزة');
+    await expect(trigger).toHaveTextContent(sx('الجيزة'));
   },
 };

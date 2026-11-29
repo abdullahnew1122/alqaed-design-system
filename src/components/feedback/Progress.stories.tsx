@@ -8,7 +8,7 @@ import { Skeleton } from './Skeleton';
 import { EmptyState, ErrorState, PermissionState, OfflineBanner } from './States';
 import { Button } from '../actions/Button';
 import { Section, Stack, Row } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Feedback/Progress',
@@ -32,7 +32,7 @@ function ToastDemo() {
 export const Progress: Story = {
   render: () => (
     <Stack>
-      <Section title="Linear"><ProgressBar value={60} label="التارجت" showValue /></Section>
+      <Section title="Linear"><ProgressBar value={60} label={sx('التارجت')} showValue /></Section>
       <Section title="Linear · sm"><ProgressBar value={35} size="sm" /></Section>
       <Section title="Segmented (3 wheels)"><ProgressBar value={140} maxValue={200} type="segmented" /></Section>
       <Section title="Circle"><Row><ProgressCircle value={25} /><ProgressCircle value={60} /><ProgressCircle value={100} /><ProgressCircle value={60} size="lg" /><ProgressCircle value={0} isIndeterminate /></Row></Section>

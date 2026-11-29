@@ -1,12 +1,13 @@
 import { Switch as AriaSwitch, type SwitchProps as AriaSwitchProps, composeRenderProps } from 'react-aria-components';
 import { cn } from '../../lib/cn';
+import { sx } from '../../i18n';
 
 export interface SwitchProps extends Omit<AriaSwitchProps, 'className'> {
   size?: 'sm' | 'md';
   className?: string;
 }
 
-/** On/off setting (e.g. "متصل الآن", notifications). Thumb travels toward the end side. Figma: `Switch`. */
+/** On/off setting (e.g. 'متصل الآن', notifications). Thumb travels toward the end side. Figma: `Switch`. */
 export function Switch({ size = 'md', className, children, ...props }: SwitchProps) {
   const track = size === 'md' ? 'h-7 w-12' : 'h-6 w-10';
   const thumb = size === 'md' ? 'size-6 group-data-selected:translate-x-5 rtl:group-data-selected:-translate-x-5' : 'size-5 group-data-selected:translate-x-4 rtl:group-data-selected:-translate-x-4';

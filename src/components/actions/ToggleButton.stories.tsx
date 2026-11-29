@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Bell, Star, Plus, Settings } from 'lucide-react';
 import { Section, Row, Stack, Cell } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 import { ToggleButton } from './ToggleButton';
 
 const meta = {
@@ -19,10 +19,10 @@ export const Playground: Story = {};
 export const Showcase: Story = {
   render: () => (
     <Row>
-      <ToggleButton icon={<Star />} size="sm">متصل</ToggleButton>
-      <ToggleButton icon={<Star />}>متصل</ToggleButton>
-      <ToggleButton icon={<Star />} defaultSelected>متصل</ToggleButton>
-      <ToggleButton icon={<Settings />} isDisabled>معطّل</ToggleButton>
+      <ToggleButton icon={<Star />} size="sm">{sx('متصل')}</ToggleButton>
+      <ToggleButton icon={<Star />}>{sx('متصل')}</ToggleButton>
+      <ToggleButton icon={<Star />} defaultSelected>{sx('متصل')}</ToggleButton>
+      <ToggleButton icon={<Settings />} isDisabled>{sx('معطّل')}</ToggleButton>
     </Row>
   ),
   play: async ({ canvasElement }) => {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Store, MapPin, Users, Gift, Inbox, ChevronLeft, TrendingUp } from 'lucide-react';
-import { useT, useLocale } from '../i18n';
+import { useT, useLocale, sx } from '../i18n';
 import { StatusBar, AppBar } from '../components/navigation/AppShell';
 import { BottomNav } from '../components/navigation/BottomNav';
 import { Tabs } from '../components/navigation/Tabs';
@@ -39,7 +39,7 @@ export const RepHome: Story = {
     const [s, setS] = useState<'off' | 'on'>('on');
     return (
       <Device nav={<BottomNav app="field" />}>
-        <StatusBar /><AppBar type="home" userName={ar ? 'كريم علي' : 'Karim Ali'} greeting={`${t('role/sales-rep')} · ${ar ? 'المنصورة' : 'Mansoura'}`} notifications={3} />
+        <StatusBar /><AppBar type="home" userName={ar ? sx('كريم علي') : 'Karim Ali'} greeting={`${t('role/sales-rep')} · ${ar ? 'المنصورة' : 'Mansoura'}`} notifications={3} />
         <main className="flex flex-col gap-5 px-4 pb-6 pt-2">
           <ShiftCard state={s} elapsed={3 * 3600 + 42 * 60 + 18} visits={6} target={10} distanceKm={12.4} onStart={() => setS('on')} onEnd={() => setS('off')} />
           <ShortcutRow>
@@ -54,7 +54,7 @@ export const RepHome: Story = {
           </div>
           <section className="flex flex-col gap-3">
             <SectionHeader title={t('nav/visits')} action={<Link size="sm" href="#">{t('action/view-all')}</Link>} />
-            <VisitCard sync="synced" /><VisitCard sync="pending" time="11:05" merchant="محل النور" />
+            <VisitCard sync="synced" /><VisitCard sync="pending" time="11:05" merchant={sx('محل النور')} />
           </section>
         </main>
       </Device>
@@ -70,7 +70,7 @@ export const RepHomeOff: Story = {
     const ar = useLocale().locale === 'ar';
     return (
       <Device nav={<BottomNav app="field" />}>
-        <StatusBar /><AppBar type="home" userName={ar ? 'كريم علي' : 'Karim Ali'} greeting={t('greeting/morning')} />
+        <StatusBar /><AppBar type="home" userName={ar ? sx('كريم علي') : 'Karim Ali'} greeting={t('greeting/morning')} />
         <main className="flex flex-col gap-5 px-4 pb-6 pt-2">
           <ShiftCard state="off" visits={0} target={10} />
           <ShortcutRow>
@@ -98,10 +98,10 @@ export const ManagerHome: Story = {
         <main className="flex flex-col gap-5 px-4 pb-6 pt-2">
           <ScopeSwitcher value={ar ? 'كل مشرفين مبيعات الدلتا' : 'All Delta sales supervisors'} />
           <SummaryHero
-            title={ar ? 'طلبات مستنية اعتمادك' : 'Requests waiting for you'}
-            chip={t('tab/today')} value={7} unit={ar ? 'طلب' : 'requests'} progress={0.62}
+            title={ar ? sx('طلبات مستنية اعتمادك') : 'Requests waiting for you'}
+            chip={t('tab/today')} value={7} unit={ar ? sx('طلب') : 'requests'} progress={0.62}
             note={ar ? '2 منهم أقدم من 48 ساعة' : '2 of them are older than 48 hours'}
-            actionLabel={ar ? 'راجع الطلبات دلوقتي' : 'Review requests now'} actionIcon={<Inbox />}
+            actionLabel={ar ? sx('راجع الطلبات دلوقتي') : 'Review requests now'} actionIcon={<Inbox />}
           />
           <button type="button" className="flex cursor-pointer items-center gap-3 rounded-[24px] bg-accent-pale p-5 text-start outline-none focus-visible:focus-ring">
             <span className="flex flex-1 flex-col gap-1">
@@ -133,7 +133,7 @@ export const Approvals: Story = {
         <main className="flex flex-col gap-4 px-4 pb-6">
           <SearchField />
           <Tabs aria-label="status" items={[
-            { id: 'p', label: t('status/pending'), badge: 3, content: <div className="flex flex-col gap-3"><CodingRequestCard status="pending" requestedBy={t('role/promoter')} /><CodingRequestCard status="pending" merchant="محل النور" /><CodingRequestCard status="pending" merchant="مزرعة الحاج سعيد" /></div> },
+            { id: 'p', label: t('status/pending'), badge: 3, content: <div className="flex flex-col gap-3"><CodingRequestCard status="pending" requestedBy={t('role/promoter')} /><CodingRequestCard status="pending" merchant={sx('محل النور')} /><CodingRequestCard status="pending" merchant={sx('مزرعة الحاج سعيد')} /></div> },
             { id: 'a', label: t('status/approved'), content: <div className="flex flex-col gap-3"><CodingRequestCard status="approved" /></div> },
             { id: 'r', label: t('status/rejected'), content: <GroupList><EmptyState context="requests" /></GroupList> },
           ]} />
@@ -153,10 +153,10 @@ export const Merchants: Story = {
         <StatusBar /><AppBar title={t('nav/merchants')} />
         <main className="flex flex-col gap-4 px-4 pb-6">
           <SearchField />
-          <FilterBar active={[t('status/coded'), 'T2', '5 كم']} />
+          <FilterBar active={[t('status/coded'), 'T2', sx('5 كم')]} />
           <MerchantCard status="coded" distanceKm={0.4} />
-          <MerchantCard status="pending" distanceKm={1.2} name="محل النور للأعلاف" />
-          <MerchantCard status="registered" type="farm" distanceKm={3.6} name="مزرعة الحاج سعيد" />
+          <MerchantCard status="pending" distanceKm={1.2} name={sx('محل النور للأعلاف')} />
+          <MerchantCard status="registered" type="farm" distanceKm={3.6} name={sx('مزرعة الحاج سعيد')} />
         </main>
       </Device>
     );
@@ -177,17 +177,17 @@ export const Team: Story = {
           <section className="flex flex-col gap-2">
             <SectionHeader title={ar ? 'الأوائل' : 'Top reps'} />
             <GroupList>
-              <LeaderboardRow rank={1} score={312} name="كريم علي" />
-              <LeaderboardRow rank={2} score={280} name="منى سعيد" />
-              <LeaderboardRow rank={3} score={244} name="خالد حسن" />
+              <LeaderboardRow rank={1} score={312} name={sx('كريم علي')} />
+              <LeaderboardRow rank={2} score={280} name={sx('منى سعيد')} />
+              <LeaderboardRow rank={3} score={244} name={sx('خالد حسن')} />
             </GroupList>
           </section>
           <section className="flex flex-col gap-2">
             <SectionHeader title={ar ? 'كل الفريق' : 'Whole team'} />
             <GroupList>
-              <TeamMemberRow presence="online" name="كريم علي" role={t('role/sales-rep')} kpi={8} />
-              <TeamMemberRow presence="online" name="خالد حسن" role={t('role/sales-rep')} kpi={6} />
-              <TeamMemberRow presence="offline" name="منى سعيد" role={t('role/sales-rep')} kpi={2} />
+              <TeamMemberRow presence="online" name={sx('كريم علي')} role={t('role/sales-rep')} kpi={8} />
+              <TeamMemberRow presence="online" name={sx('خالد حسن')} role={t('role/sales-rep')} kpi={6} />
+              <TeamMemberRow presence="offline" name={sx('منى سعيد')} role={t('role/sales-rep')} kpi={2} />
             </GroupList>
           </section>
         </main>

@@ -5,6 +5,7 @@ import { MapView, MapPin, PinCluster, PresenceDot, MapControls, MapLegend, Radiu
 import { MerchantCard } from '../field-ops/Merchant';
 import { BottomSheet } from '../overlays/Overlays';
 import { Section, Stack, Row, Phone } from '../../stories/helpers';
+import { sx } from '../../i18n';
 
 const meta = {
   title: 'Al-Qaed/Map & Tracking/Map View',
@@ -21,7 +22,7 @@ export const SupervisorMap: Story = {
     const [sel, setSel] = useState<number | null>(2);
     const pins: { kind: (typeof kinds)[number]; x: number; y: number; name?: string }[] = [
       { kind: 'merchant-registered', x: 18, y: 22 }, { kind: 'merchant-pending', x: 62, y: 18 }, { kind: 'merchant-coded', x: 40, y: 44 },
-      { kind: 'employee-marketing', x: 72, y: 40, name: 'أحمد محمود' }, { kind: 'employee-sales', x: 25, y: 58, name: 'منى سعيد' }, { kind: 'merchant-coded', x: 80, y: 62 },
+      { kind: 'employee-marketing', x: 72, y: 40, name: sx('أحمد محمود') }, { kind: 'employee-sales', x: 25, y: 58, name: sx('منى سعيد') }, { kind: 'merchant-coded', x: 80, y: 62 },
     ];
     return (
       <Phone className="mx-auto">
@@ -34,7 +35,7 @@ export const SupervisorMap: Story = {
             <MapControls className="absolute end-4 top-20" />
           </MapView>
           <div className="absolute inset-x-0 bottom-0">
-            <BottomSheet inline title="محل الأمانة للأعلاف"><MerchantCard status={sel === 1 ? 'pending' : sel === 0 ? 'registered' : 'coded'} className="p-0" /></BottomSheet>
+            <BottomSheet inline title={sx('محل الأمانة للأعلاف')}><MerchantCard status={sel === 1 ? 'pending' : sel === 0 ? 'registered' : 'coded'} className="p-0" /></BottomSheet>
           </div>
         </div>
       </Phone>

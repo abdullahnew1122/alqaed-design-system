@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Bell, Star, Plus, Settings } from 'lucide-react';
 import { Section, Row, Stack, Cell } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 import { Link } from './Link';
 
 const meta = {

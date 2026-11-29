@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { cn } from '../../lib/cn';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 import { Button } from '../actions/Button';
 
 export interface WheelSegment { id: string; label: string }
@@ -15,18 +15,19 @@ export interface LuckyWheelProps {
   className?: string;
 }
 
-const defaults: WheelSegment[] = ['شنطة بادي', '20 نقطة', 'تيشيرت', '50 نقطة', 'كاب', '10 نقاط', 'شنطة بادي', 'حظ أوفر'].map((l, i) => ({ id: String(i), label: l }));
+const defaults = (): WheelSegment[] => [sx('شنطة بادي'), sx('20 نقطة'), sx('تيشيرت'), sx('50 نقطة'), sx('كاب'), sx('10 نقاط'), sx('شنطة بادي'), sx('حظ أوفر')].map((l, i) => ({ id: String(i), label: l }));
 const fills = ['var(--aq-gold-400)', 'var(--aq-gold-100)', 'var(--aq-gold-500)', 'var(--aq-neutral-0)'];
 
 /**
  * Prize wheel. Result is requested from the server first, then animated to that segment.
  * Reduced motion: shows the result directly. Figma: `Lucky Wheel` (Idle / Spinning / Result).
  */
-export function LuckyWheel({ segments = defaults, onSpin, onSpinEnd, isDisabled, size = 300, className }: LuckyWheelProps) {
+export function LuckyWheel({ segments: segs, onSpin, onSpinEnd, isDisabled, size = 300, className }: LuckyWheelProps) {
   const t = useT();
   const [rotation, setRotation] = useState(0);
   const [state, setState] = useState<'idle' | 'spinning' | 'result'>('idle');
   const [result, setResult] = useState<WheelSegment | null>(null);
+  const segments = segs ?? defaults();
   const n = segments.length;
   const seg = 360 / n;
   const r = size / 2;

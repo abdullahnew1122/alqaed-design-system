@@ -13,7 +13,7 @@ import { OTPInput } from './OTPInput';
 import { NumberStepper } from './NumberStepper';
 import { Button } from '../actions/Button';
 import { Section, Stack } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Forms/Password Field',
@@ -28,7 +28,7 @@ export const Password: Story = {
     <Stack className="gap-5">
       <PasswordField />
       <PasswordField defaultValue="Badi2026" defaultVisible />
-      <PasswordField defaultValue="123" isInvalid errorMessage="كلمة السر غلط" />
+      <PasswordField defaultValue="123" isInvalid errorMessage={sx('كلمة السر غلط')} />
     </Stack>
   ),
   play: async ({ canvasElement }) => {

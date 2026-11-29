@@ -10,7 +10,7 @@ import { TextField } from '../forms/TextField';
 import { Button } from '../actions/Button';
 import { RadioGroup, RadioCard } from '../selection/Radio';
 import { Section, Stack, Row, Phone } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 import { Store, Warehouse, Tractor } from 'lucide-react';
 
 const meta = {
@@ -30,13 +30,13 @@ export const Statuses: Story = {
   render: () => (
     <Stack className="gap-3">
       <MerchantCard status="registered" type="t3" distanceKm={0.4} />
-      <MerchantCard status="pending" type="t2" distanceKm={2.1} name="محل النور للأعلاف" />
-      <MerchantCard status="coded" type="farm" distanceKm={7.8} name="مزرعة الحاج سعيد للدواجن والماشية" address="طلخا، الدقهلية" />
+      <MerchantCard status="pending" type="t2" distanceKm={2.1} name={sx('محل النور للأعلاف')} />
+      <MerchantCard status="coded" type="farm" distanceKm={7.8} name={sx('مزرعة الحاج سعيد للدواجن والماشية')} address={sx('طلخا، الدقهلية')} />
     </Stack>
   ),
 };
 
 export const Header: Story = {
   name: 'Merchant header',
-  render: () => <Stack className="gap-4"><MerchantHeader status="registered" /><MerchantHeader status="coded" type="farm" name="مزرعة الحاج سعيد" /></Stack>,
+  render: () => <Stack className="gap-4"><MerchantHeader status="registered" /><MerchantHeader status="coded" type="farm" name={sx('مزرعة الحاج سعيد')} /></Stack>,
 };

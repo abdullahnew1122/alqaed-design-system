@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 import { Info, CheckCircle2, AlertTriangle, XCircle, X } from 'lucide-react';
 import { tv } from 'tailwind-variants';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const alert = tv({
   base: 'flex w-full items-start gap-3 rounded-lg border p-4 text-fg-primary',
@@ -27,7 +27,7 @@ export interface AlertProps {
   className?: string;
 }
 
-/** Inline message ("طلب التكويد قيد المراجعة"). Figma: `Alert` (Color × Direction, Show action, Closable). */
+/** Inline message ('طلب التكويد قيد المراجعة'). Figma: `Alert` (Color × Direction, Show action, Closable). */
 export function Alert({ color = 'info', title, description, action, onClose, className }: AlertProps) {
   const t = useT();
   const Icon = icons[color];

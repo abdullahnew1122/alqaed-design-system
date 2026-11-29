@@ -8,6 +8,7 @@ import { ScanFrame, ScanResult } from './Scan';
 import { TransactionRow, GiftCard, GiftQR, Celebration } from './Rewards';
 import { Button } from '../actions/Button';
 import { Section, Stack, Row, Phone } from '../../stories/helpers';
+import { sx } from '../../i18n';
 
 const meta = {
   title: 'Al-Qaed/Loyalty/Gifts',
@@ -22,9 +23,9 @@ export const Gifts: Story = {
   render: () => (
     <Stack className="gap-3">
       <GiftCard status="available" />
-      <GiftCard status="pending" name="تيشيرت بادي" />
-      <GiftCard status="redeemed" name="كاب بادي" date="20/11" />
-      <GiftCard status="expired" name="شنطة بادي" date="01/10" />
+      <GiftCard status="pending" name={sx('تيشيرت بادي')} />
+      <GiftCard status="redeemed" name={sx('كاب بادي')} date="20/11" />
+      <GiftCard status="expired" name={sx('شنطة بادي')} date="01/10" />
     </Stack>
   ),
   play: async ({ canvasElement }) => {

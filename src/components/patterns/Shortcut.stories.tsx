@@ -3,7 +3,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { History, Gift, QrCode, Info, Store, MapPin, FileCheck2 } from 'lucide-react';
 import { Shortcut, ShortcutRow, QuickAction } from './Patterns';
 import { Section, Stack } from '../../stories/helpers';
-import { useLocale } from '../../i18n';
+import { useLocale, sx } from '../../i18n';
 
 const meta = {
   title: 'Al-Qaed/App Patterns/Shortcut',
@@ -39,7 +39,7 @@ export const Rows: Story = {
       <Stack className="max-w-[358px] gap-8">
         <Section title="Loyalty">
           <ShortcutRow>
-            <Shortcut icon={<History />} label={ar ? 'سجل النقاط' : 'Points log'} />
+            <Shortcut icon={<History />} label={ar ? sx('سجل النقاط') : 'Points log'} />
             <Shortcut icon={<Gift />} label={ar ? 'هداياي' : 'My gifts'} badge />
             <Shortcut icon={<QrCode />} label={ar ? 'كود يدوي' : 'Enter code'} />
             <Shortcut icon={<Info />} label={ar ? 'الدعم' : 'Support'} />

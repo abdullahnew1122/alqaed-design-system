@@ -12,7 +12,7 @@ import { GiftQR } from '../loyalty/Rewards';
 import { ChipGroup } from '../selection/Chip';
 import { Slider } from '../selection/Slider';
 import { Section, Stack, Row } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Overlays/Menu',
@@ -40,7 +40,7 @@ export const Menus: Story = {
         <MenuPanel aria-label="actions" selectionMode="single" defaultSelectedKeys={['edit']}>
           <MenuItem id="edit" icon={<Pencil />}>{t('action/edit')}</MenuItem>
           <MenuItem id="coding" icon={<FileCheck2 />}>{t('action/request-coding')}</MenuItem>
-          <MenuItem id="share" icon={<Share2 />} isDisabled>مشاركة</MenuItem>
+          <MenuItem id="share" icon={<Share2 />} isDisabled>{sx('مشاركة')}</MenuItem>
           <MenuItem id="delete" icon={<Trash2 />} isDestructive>{t('action/delete')}</MenuItem>
         </MenuPanel>
         <Menu aria-label="merchant actions" trigger={<IconButton aria-label="more" variant="outline"><MoreVertical /></IconButton>}>

@@ -2,7 +2,7 @@ import { type ReactNode, type CSSProperties } from 'react';
 import { Star, Store, Navigation, Plus, Minus, Layers, LocateFixed, Map as MapIcon, List } from 'lucide-react';
 import { ToggleButtonGroup, ToggleButton } from 'react-aria-components';
 import { cn } from '../../lib/cn';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 import { Avatar } from '../data-display/Avatar';
 
 export type PinKind = 'merchant-registered' | 'merchant-pending' | 'merchant-coded' | 'employee-marketing' | 'employee-sales' | 'me';
@@ -32,7 +32,7 @@ export function MapPin({ kind, isSelected, label, name, onPress, className, styl
   return (
     <button type="button" onClick={onPress} aria-pressed={isSelected} className={cn('group relative flex cursor-pointer flex-col items-center outline-none', className)} style={style}>
       <span className={cn('grid place-items-center rounded-full border-[2.5px] shadow-raised transition-all duration-150 group-focus-visible:focus-ring [&_svg]:size-5', size, body, isSelected && 'ring-4 ring-accent-soft')}>
-        {isEmployee ? <Avatar aria-hidden name={name ?? 'أ م'} size="sm" className="size-full bg-transparent text-current" /> : kind === 'merchant-coded' ? <Star className="fill-current" /> : <Store />}
+        {isEmployee ? <Avatar aria-hidden name={name ?? sx('أ م')} size="sm" className="size-full bg-transparent text-current" /> : kind === 'merchant-coded' ? <Star className="fill-current" /> : <Store />}
       </span>
       <span className="sr-only">{label ?? (isEmployee && name ? name : kind)}</span>
       <span className={cn('-mt-1 size-2.5 rotate-45 border-b-[2.5px] border-e-[2.5px]', body)} />

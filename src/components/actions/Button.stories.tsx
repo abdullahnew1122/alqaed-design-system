@@ -8,7 +8,7 @@ import { Link } from './Link';
 import { Spinner } from './Spinner';
 import { ToggleButton } from './ToggleButton';
 import { Section, Row, Stack, Cell } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Actions/Button',
@@ -69,9 +69,9 @@ export const StateMatrix: Story = {
 export const WithIcons: Story = {
   render: (args) => (
     <Row>
-      <Button {...args} startContent={<ScanLine className="size-5" />}>امسح الكود</Button>
-      <Button {...args} variant="secondary" endContent={<ArrowLeft className="size-5 ltr:rotate-180" />}>التالي</Button>
-      <Button {...args} variant="destructive" startContent={<Trash2 className="size-5" />}>حذف</Button>
+      <Button {...args} startContent={<ScanLine className="size-5" />}>{sx('امسح الكود')}</Button>
+      <Button {...args} variant="secondary" endContent={<ArrowLeft className="size-5 ltr:rotate-180" />}>{sx('التالي')}</Button>
+      <Button {...args} variant="destructive" startContent={<Trash2 className="size-5" />}>{sx('حذف')}</Button>
     </Row>
   ),
 };
@@ -101,10 +101,10 @@ export const InContext: Story = {
   name: 'Composition · bottom action bar',
   render: (args) => (
     <div className="flex max-w-[390px] flex-col gap-3 rounded-xl bg-surface p-4 shadow-sheet">
-      <p className="type-body-md">هل تريد اعتماد طلب التكويد؟</p>
+      <p className="type-body-md">{sx('هل تريد اعتماد طلب التكويد؟')}</p>
       <div className="flex gap-3">
-        <Button {...args} variant="secondary" className="flex-1">إلغاء</Button>
-        <Button {...args} className="flex-[2]" startContent={<Search className="size-5" />}>اعتماد</Button>
+        <Button {...args} variant="secondary" className="flex-1">{sx('إلغاء')}</Button>
+        <Button {...args} className="flex-[2]" startContent={<Search className="size-5" />}>{sx('اعتماد')}</Button>
       </div>
     </div>
   ),

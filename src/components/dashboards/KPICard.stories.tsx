@@ -2,7 +2,7 @@ import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { KPICard, ChartCard, TeamMemberRow, LeaderboardRow, NotificationItem, FilterBar, ScopeSwitcher, QueueHeader } from './Dashboards';
 import { Section, Stack, Phone } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Al-Qaed/Dashboards/KPI Card',

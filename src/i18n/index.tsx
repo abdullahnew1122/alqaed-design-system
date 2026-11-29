@@ -1,5 +1,7 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { strings, type StringKey } from './strings.generated';
+import { setSampleLocale } from './sample';
+export { sx } from './sample';
 
 export type Locale = 'ar' | 'en';
 export { strings, type StringKey };
@@ -7,6 +9,7 @@ export { strings, type StringKey };
 const LocaleContext = createContext<Locale>('ar');
 
 export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
+  setSampleLocale(locale);
   return <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>;
 }
 

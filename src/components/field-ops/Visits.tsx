@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, Clock3, AlertTriangle, RotateCw, Check, X, ImagePlus, Loader2, LocateFixed, MapPinOff, MapPin, Store } from 'lucide-react';
 import { cn } from '../../lib/cn';
-import { useT, useLocale } from '../../i18n';
+import { useT, useLocale, sx } from '../../i18n';
 import { Button } from '../actions/Button';
 import { MerchantStatus } from '../data-display/Badge';
 import { TextArea } from '../forms/TextArea';
@@ -108,7 +108,7 @@ export function PhotoTile({ state, src, progress = 60, onPress, className }: Pho
         state === 'failed' && 'border-2 border-status-negative-solid bg-status-negative-soft text-status-negative-solid',
         (state === 'uploading' || state === 'uploaded') && 'bg-muted', className)}
     >
-      {(state === 'uploading' || state === 'uploaded') && <span className="sr-only">{locale === 'ar' ? (state === 'uploading' ? 'جاري رفع الصورة' : 'تم رفع الصورة') : (state === 'uploading' ? 'Uploading photo' : 'Photo uploaded')}</span>}
+      {(state === 'uploading' || state === 'uploaded') && <span className="sr-only">{locale === 'ar' ? (state === 'uploading' ? 'جاري رفع الصورة' : sx('تم رفع الصورة')) : (state === 'uploading' ? 'Uploading photo' : 'Photo uploaded')}</span>}
       {(state === 'uploaded' || state === 'uploading') && (
         <div className="absolute inset-0 bg-[linear-gradient(135deg,var(--aq-gold-200),var(--aq-green-200))]" style={src ? { backgroundImage: `url(${src})`, backgroundSize: 'cover' } : undefined} />
       )}

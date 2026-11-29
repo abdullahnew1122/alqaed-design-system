@@ -13,7 +13,7 @@ import { OTPInput } from './OTPInput';
 import { NumberStepper } from './NumberStepper';
 import { Button } from '../actions/Button';
 import { Section, Stack } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Forms/Phone Field',
@@ -27,9 +27,9 @@ type Story = StoryObj<typeof meta>;
 export const Phone: Story = {
   render: () => (
     <Stack className="gap-5">
-      <PhoneField description="هنبعتلك كود تحقق على الرقم ده" />
+      <PhoneField description={sx('هنبعتلك كود تحقق على الرقم ده')} />
       <PhoneField defaultValue="01012345678" />
-      <PhoneField defaultValue="0101234" isInvalid errorMessage="الرقم ده مش مسجّل" />
+      <PhoneField defaultValue="0101234" isInvalid errorMessage={sx('الرقم ده مش مسجّل')} />
       <PhoneField isDisabled />
     </Stack>
   ),

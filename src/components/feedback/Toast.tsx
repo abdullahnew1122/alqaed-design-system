@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useRef, useState, type ReactNod
 import { CheckCircle2, XCircle, Info, X } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { Spinner } from '../actions/Spinner';
+import { sx } from '../../i18n';
 
 export type ToastType = 'success' | 'error' | 'info' | 'loading';
 
@@ -21,7 +22,7 @@ const icon = {
   loading: <Spinner size="sm" tone="inverse" />,
 };
 
-/** Dark, short-lived confirmation ("تم إضافة 4 نقاط"). Figma: `Toast` (Success / Error / Info / Loading). */
+/** Dark, short-lived confirmation ('تم إضافة 4 نقاط'). Figma: `Toast` (Success / Error / Info / Loading). */
 export function Toast({ type = 'success', title, description, action, onClose, className }: ToastProps) {
   return (
     <div role={type === 'error' ? 'alert' : 'status'} className={cn('flex w-full max-w-[358px] items-center gap-3 rounded-lg bg-inverse p-3 ps-4 text-fg-inverse shadow-modal animate-[aq-fade-up_200ms_var(--ease-standard)]', className)}>

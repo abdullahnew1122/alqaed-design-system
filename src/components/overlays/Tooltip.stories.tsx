@@ -12,7 +12,7 @@ import { GiftQR } from '../loyalty/Rewards';
 import { ChipGroup } from '../selection/Chip';
 import { Slider } from '../selection/Slider';
 import { Section, Stack, Row } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Overlays/Tooltip',
@@ -35,7 +35,7 @@ export const Tooltips: Story = {
   name: 'Tooltip',
   render: () => (
     <Row className="gap-8 py-12">
-      <Tooltip content="النقاط بتتحسب على كل شكارة"><IconButton aria-label="info" variant="soft"><Info /></IconButton></Tooltip>
+      <Tooltip content={sx('النقاط بتتحسب على كل شكارة')}><IconButton aria-label="info" variant="soft"><Info /></IconButton></Tooltip>
       <Tooltip content="Bottom placement" placement="bottom"><Button variant="secondary">Hover me</Button></Tooltip>
     </Row>
   ),

@@ -3,6 +3,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { Inbox, Users } from 'lucide-react';
 import { SummaryHero } from './Patterns';
 import { Stack } from '../../stories/helpers';
+import { sx } from '../../i18n';
 
 const meta = {
   title: 'Al-Qaed/App Patterns/Summary Hero',
@@ -28,8 +29,8 @@ export const Variants: Story = {
   render: (args) => (
     <Stack className="gap-6">
       <SummaryHero {...args} />
-      <SummaryHero title="فريقك متصل" chip="دلوقتي" value="31/40" unit="مندوب" progress={31 / 40} note="9 مناديب لسه مابدأوش الشغل" actionLabel="شوف الفريق على الخريطة" actionIcon={<Users />} />
-      <SummaryHero title="طلبات مستنية اعتمادك" chip="النهارده" value={0} unit="طلب" progress={1} note="خلصت كل الطلبات. شغل حلو!" />
+      <SummaryHero title={sx('فريقك متصل')} chip={sx('دلوقتي')} value="31/40" unit={sx('مندوب')} progress={31 / 40} note={sx('9 مناديب لسه مابدأوش الشغل')} actionLabel={sx('شوف الفريق على الخريطة')} actionIcon={<Users />} />
+      <SummaryHero title={sx('طلبات مستنية اعتمادك')} chip={sx('النهارده')} value={0} unit={sx('طلب')} progress={1} note={sx('خلصت كل الطلبات. شغل حلو!')} />
     </Stack>
   ),
 };

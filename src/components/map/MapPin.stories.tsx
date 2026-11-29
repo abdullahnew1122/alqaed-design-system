@@ -5,6 +5,7 @@ import { MapView, MapPin, PinCluster, PresenceDot, MapControls, MapLegend, Radiu
 import { MerchantCard } from '../field-ops/Merchant';
 import { BottomSheet } from '../overlays/Overlays';
 import { Section, Stack, Row, Phone } from '../../stories/helpers';
+import { sx } from '../../i18n';
 
 const meta = {
   title: 'Al-Qaed/Map & Tracking/Map Pin',
@@ -23,8 +24,8 @@ export const AllPins: Story = {
   name: 'Pins (kind × selected)',
   render: () => (
     <div className="flex flex-col gap-6 rounded-xl bg-map-base p-6">
-      <Row className="gap-6">{kinds.map((k) => <MapPin key={k} kind={k} name="أحمد محمود" />)}</Row>
-      <Row className="gap-6">{kinds.map((k) => <MapPin key={k} kind={k} isSelected name="منى سعيد" />)}</Row>
+      <Row className="gap-6">{kinds.map((k) => <MapPin key={k} kind={k} name={sx('أحمد محمود')} />)}</Row>
+      <Row className="gap-6">{kinds.map((k) => <MapPin key={k} kind={k} isSelected name={sx('منى سعيد')} />)}</Row>
       <Row className="gap-6"><PinCluster count={5} size="sm" /><PinCluster count={24} /><PinCluster count={128} size="lg" /></Row>
     </div>
   ),

@@ -12,7 +12,7 @@ import { GiftQR } from '../loyalty/Rewards';
 import { ChipGroup } from '../selection/Chip';
 import { Slider } from '../selection/Slider';
 import { Section, Stack, Row } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Overlays/Alert Dialog',
@@ -38,12 +38,12 @@ export const AlertDialogs: Story = {
     return (
       <Stack>
         <Row className="items-start gap-6">
-          <AlertDialog inline title="اعتماد التكويد؟" description="التاجر هيبقى عميل ولاء وهيقدر يجمع نقاط." />
-          <AlertDialog inline tone="destructive" title="رفض طلب التكويد؟" description="هيتبعت للمندوب سبب الرفض." />
+          <AlertDialog inline title={sx('اعتماد التكويد؟')} description={sx('التاجر هيبقى عميل ولاء وهيقدر يجمع نقاط.')} />
+          <AlertDialog inline tone="destructive" title={sx('رفض طلب التكويد؟')} description={sx('هيتبعت للمندوب سبب الرفض.')} />
         </Row>
         <DialogTrigger>
           <Button variant="destructive">{t('action/reject')}</Button>
-          <AlertDialog tone="destructive" title="رفض طلب التكويد؟" description="الإجراء ده مايتلغيش." onConfirm={fn()} />
+          <AlertDialog tone="destructive" title={sx('رفض طلب التكويد؟')} description={sx('الإجراء ده مايتلغيش.')} onConfirm={fn()} />
         </DialogTrigger>
       </Stack>
     );

@@ -13,7 +13,7 @@ import { OTPInput } from './OTPInput';
 import { NumberStepper } from './NumberStepper';
 import { Button } from '../actions/Button';
 import { Section, Stack } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Forms/Date Field',
@@ -28,7 +28,7 @@ export const Date: Story = {
     <Stack className="gap-5">
       <DateField />
       <DateField defaultValue={parseDate('2026-11-26')} />
-      <DateField isInvalid errorMessage="اختار تاريخ صحيح" />
+      <DateField isInvalid errorMessage={sx('اختار تاريخ صحيح')} />
     </Stack>
   ),
 };

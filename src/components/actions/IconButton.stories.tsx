@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Bell, Star, Plus, Settings } from 'lucide-react';
 import { Section, Row, Stack, Cell } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 import { IconButton } from './IconButton';
 
 const meta = {
@@ -23,8 +23,8 @@ export const Showcase: Story = {
       {(['solid', 'soft', 'outline', 'ghost'] as const).map((v) => (
         <Section key={v} title={v}>
           <Row>
-            {(['sm', 'md', 'lg'] as const).map((s) => <IconButton key={s} aria-label="الإشعارات" variant={v} size={s}><Bell /></IconButton>)}
-            <IconButton aria-label="الإشعارات" variant={v} isDisabled><Bell /></IconButton>
+            {(['sm', 'md', 'lg'] as const).map((s) => <IconButton key={s} aria-label={sx('الإشعارات')} variant={v} size={s}><Bell /></IconButton>)}
+            <IconButton aria-label={sx('الإشعارات')} variant={v} isDisabled><Bell /></IconButton>
           </Row>
         </Section>
       ))}

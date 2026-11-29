@@ -8,7 +8,7 @@ import { Skeleton } from './Skeleton';
 import { EmptyState, ErrorState, PermissionState, OfflineBanner } from './States';
 import { Button } from '../actions/Button';
 import { Section, Stack, Row } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Feedback/Alert',
@@ -37,10 +37,10 @@ export const Playground: Story = {};
 export const Colors: Story = {
   render: (args) => (
     <Stack className="gap-3">
-      <Alert {...args} color="info" title="معلومة" />
-      <Alert {...args} color="success" title="تم اعتماد التاجر" />
-      <Alert {...args} color="warning" action={<Button size="sm" variant="secondary">عرض الطلب</Button>} />
-      <Alert {...args} color="negative" title="ماقدرناش نحفظ" onClose={() => {}} />
+      <Alert {...args} color="info" title={sx('معلومة')} />
+      <Alert {...args} color="success" title={sx('تم اعتماد التاجر')} />
+      <Alert {...args} color="warning" action={<Button size="sm" variant="secondary">{sx('عرض الطلب')}</Button>} />
+      <Alert {...args} color="negative" title={sx('ماقدرناش نحفظ')} onClose={() => {}} />
     </Stack>
   ),
 };

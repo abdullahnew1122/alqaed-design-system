@@ -5,7 +5,7 @@ import {
 } from 'react-aria-components';
 import { X, AlertTriangle, HelpCircle, Check } from 'lucide-react';
 import { cn } from '../../lib/cn';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 import { Button } from '../actions/Button';
 import { IconButton } from '../actions/IconButton';
 
@@ -98,7 +98,7 @@ export interface AlertDialogProps extends Omit<ModalOverlayProps, 'children' | '
 }
 
 /**
- * Confirmation ("رفض طلب التكويد؟"). The safe action (cancel) gets initial focus.
+ * Confirmation ('رفض طلب التكويد؟'). The safe action (cancel) gets initial focus.
  * Figma: `Alert Dialog` (Default / Destructive × Direction).
  */
 export function AlertDialog({ tone = 'default', title, description, confirmLabel, cancelLabel, onConfirm, inline, ...props }: AlertDialogProps) {

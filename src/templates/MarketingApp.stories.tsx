@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type ReactNode, useState } from 'react';
 import { Store, History, Gift, QrCode, Info, MapPin, Inbox, Users } from 'lucide-react';
-import { useT, useLocale } from '../i18n';
+import { useT, useLocale, sx } from '../i18n';
 import { StatusBar, AppBar } from '../components/navigation/AppShell';
 import { BottomNav } from '../components/navigation/BottomNav';
 import { Tabs } from '../components/navigation/Tabs';
@@ -48,7 +48,7 @@ function LoyaltyHomeScreen() {
       <main className="flex flex-col gap-5 px-4 pb-6 pt-2">
         <PointsHero balance={1370} cyclePoints={170} onScan={scan} />
         <ShortcutRow>
-          <Shortcut icon={<History />} label={ar ? 'سجل النقاط' : 'Points log'} />
+          <Shortcut icon={<History />} label={ar ? sx('سجل النقاط') : 'Points log'} />
           <Shortcut icon={<Gift />} label={ar ? 'هداياي' : 'My gifts'} badge />
           <Shortcut icon={<QrCode />} label={ar ? 'كود يدوي' : 'Enter code'} />
           <Shortcut icon={<Info />} label={ar ? 'الدعم' : 'Support'} />
@@ -62,7 +62,7 @@ function LoyaltyHomeScreen() {
           <SectionHeader title={ar ? 'آخر نشاط' : 'Recent activity'} action={<Link size="sm" href="#">{t('action/view-all')}</Link>} />
           <GroupList aria-label={ar ? 'آخر نشاط' : 'Recent activity'}>
             <TransactionRow type="earn" points={4} date="26/11/2026 · 10:30" />
-            <TransactionRow type="gift" points={0} subtitle={ar ? 'عند المندوب' : 'With the rep'} date="25/11/2026 · 13:05" />
+            <TransactionRow type="gift" points={0} subtitle={ar ? sx('عند المندوب') : 'With the rep'} date="25/11/2026 · 13:05" />
             <TransactionRow type="earn" points={8} subtitle={t('loyalty/product-100')} date="24/11/2026 · 09:12" />
           </GroupList>
         </section>
@@ -97,7 +97,7 @@ export const PromoterHome: Story = {
           </div>
           <section className="flex flex-col gap-3">
             <SectionHeader title={t('nav/visits')} action={<Link size="sm" href="#">{t('action/view-all')}</Link>} />
-            <VisitCard sync="synced" /><VisitCard sync="pending" time="11:05" merchant="محل النور" />
+            <VisitCard sync="synced" /><VisitCard sync="pending" time="11:05" merchant={sx('محل النور')} />
           </section>
         </main>
       </Device>
@@ -118,13 +118,13 @@ export const MarketingManager: Story = {
         <main className="flex flex-col gap-5 px-4 pb-6 pt-2">
           <ScopeSwitcher value={ar ? 'كل مشرفين الدلتا' : 'All Delta supervisors'} />
           <SummaryHero
-            title={ar ? 'طلبات مستنية اعتمادك' : 'Requests waiting for you'}
+            title={ar ? sx('طلبات مستنية اعتمادك') : 'Requests waiting for you'}
             chip={t('tab/today')}
             value={12}
-            unit={ar ? 'طلب' : 'requests'}
+            unit={ar ? sx('طلب') : 'requests'}
             progress={0.64}
-            note={ar ? '3 منهم أقدم من 48 ساعة' : '3 of them are older than 48 hours'}
-            actionLabel={ar ? 'راجع الطلبات دلوقتي' : 'Review requests now'}
+            note={ar ? sx('3 منهم أقدم من 48 ساعة') : '3 of them are older than 48 hours'}
+            actionLabel={ar ? sx('راجع الطلبات دلوقتي') : 'Review requests now'}
             actionIcon={<Inbox />}
           />
           <div className="grid grid-cols-2 gap-3">
@@ -137,8 +137,8 @@ export const MarketingManager: Story = {
             <SectionHeader title={t('nav/team')} />
             <GroupList>
               <TeamMemberRow presence="online" role={t('role/marketing-supervisor')} />
-              <TeamMemberRow presence="online" name="خالد حسن" role={t('role/marketing-supervisor')} kpi={6} />
-              <TeamMemberRow presence="offline" name="منى سعيد" role={t('role/marketing-supervisor')} kpi={2} />
+              <TeamMemberRow presence="online" name={sx('خالد حسن')} role={t('role/marketing-supervisor')} kpi={6} />
+              <TeamMemberRow presence="offline" name={sx('منى سعيد')} role={t('role/marketing-supervisor')} kpi={2} />
             </GroupList>
           </section>
         </main>
@@ -158,7 +158,7 @@ export const Approvals: Story = {
         <main className="flex flex-col gap-4 p-4">
           <SearchField />
           <Tabs aria-label="status" items={[
-            { id: 'p', label: t('status/pending'), badge: 3, content: <div className="flex flex-col gap-3"><CodingRequestCard status="pending" /><CodingRequestCard status="pending" merchant="محل النور" /><CodingRequestCard status="pending" merchant="مزرعة الحاج سعيد" /></div> },
+            { id: 'p', label: t('status/pending'), badge: 3, content: <div className="flex flex-col gap-3"><CodingRequestCard status="pending" /><CodingRequestCard status="pending" merchant={sx('محل النور')} /><CodingRequestCard status="pending" merchant={sx('مزرعة الحاج سعيد')} /></div> },
             { id: 'a', label: t('status/approved'), content: <div className="flex flex-col gap-3"><CodingRequestCard status="approved" /></div> },
             { id: 'r', label: t('status/rejected'), content: <div className="rounded-xl bg-surface"><EmptyState context="requests" /></div> },
           ]} />

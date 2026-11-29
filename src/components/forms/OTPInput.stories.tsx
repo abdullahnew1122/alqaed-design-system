@@ -13,7 +13,7 @@ import { OTPInput } from './OTPInput';
 import { NumberStepper } from './NumberStepper';
 import { Button } from '../actions/Button';
 import { Section, Stack } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Forms/OTP Input',
@@ -30,7 +30,7 @@ export const OTP: Story = {
       <Stack className="gap-8">
         <Section title="Empty / focused"><OTPInput value={v} onChange={setV} resendIn={45} onResend={fn()} /></Section>
         <Section title="Filled"><OTPInput defaultValue="482016" /></Section>
-        <Section title="Error"><OTPInput defaultValue="482016" isInvalid errorMessage="الكود مش صحيح" /></Section>
+        <Section title="Error"><OTPInput defaultValue="482016" isInvalid errorMessage={sx('الكود مش صحيح')} /></Section>
       </Stack>
     );
   },

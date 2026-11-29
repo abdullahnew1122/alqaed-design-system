@@ -10,7 +10,7 @@ import { TextField } from '../forms/TextField';
 import { Button } from '../actions/Button';
 import { RadioGroup, RadioCard } from '../selection/Radio';
 import { Section, Stack, Row, Phone } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 import { Store, Warehouse, Tractor } from 'lucide-react';
 
 const meta = {
@@ -39,7 +39,7 @@ export const Approval: Story = {
     await userEvent.click(c.getAllByRole('button', { name: /رفض|Reject/ })[0]);
     const confirm = c.getAllByRole('button', { name: /رفض|Reject/ })[0];
     await expect(confirm).toBeDisabled(); // reason required
-    await userEvent.type(c.getByRole('textbox'), 'المحل مقفول');
+    await userEvent.type(c.getByRole('textbox'), sx('المحل مقفول'));
     await expect(confirm).toBeEnabled();
   },
 };

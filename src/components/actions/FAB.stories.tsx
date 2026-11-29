@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Bell, Star, Plus, Settings } from 'lucide-react';
 import { Section, Row, Stack, Cell } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 import { FAB } from './FAB';
 
 const meta = {
@@ -21,7 +21,7 @@ export const Showcase: Story = {
     <Row className="gap-6">
       <Cell label="accent"><FAB /></Cell>
       <Cell label="gradient"><FAB styleVariant="gradient" /></Cell>
-      <Cell label="new visit"><FAB icon={<Plus strokeWidth={2.5} />} aria-label="زيارة جديدة" /></Cell>
+      <Cell label="new visit"><FAB icon={<Plus strokeWidth={2.5} />} aria-label={sx('زيارة جديدة')} /></Cell>
       <Cell label="disabled"><FAB isDisabled /></Cell>
     </Row>
   ),

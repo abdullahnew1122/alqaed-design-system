@@ -1,6 +1,7 @@
 import { type ReactNode, type HTMLAttributes } from 'react';
 import { tv, type VariantProps } from 'tailwind-variants';
 import { cn } from '../../lib/cn';
+import { sx } from '../../i18n';
 
 export const card = tv({
   base: 'flex flex-col gap-4 rounded-xl p-6 text-fg-primary',
@@ -40,7 +41,7 @@ export function CardHeader({ title, subtitle, action, className }: { title: Reac
 
 export interface SectionHeaderProps { title: ReactNode; action?: ReactNode; className?: string }
 
-/** Section title with an optional "عرض الكل" link. Figma: `Section Header`. */
+/** Section title with an optional 'عرض الكل' link. Figma: `Section Header`. */
 export function SectionHeader({ title, action, className }: SectionHeaderProps) {
   return (
     <div className={cn('flex min-h-10 items-center justify-between gap-3', className)}>

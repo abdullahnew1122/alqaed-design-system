@@ -8,7 +8,7 @@ import { Skeleton } from './Skeleton';
 import { EmptyState, ErrorState, PermissionState, OfflineBanner } from './States';
 import { Button } from '../actions/Button';
 import { Section, Stack, Row } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Feedback/Toast',
@@ -33,10 +33,10 @@ export const Toasts: Story = {
   name: 'Toast',
   render: () => (
     <Stack className="gap-3">
-      <Toast type="success" title="تم إضافة 4 نقاط" />
-      <Toast type="error" title="ماقدرناش نحفظ، حاول تاني" action={{ label: 'حاول تاني', onPress: () => {} }} />
-      <Toast type="info" title="هنرفع البيانات أول ما النت يرجع" onClose={() => {}} />
-      <Toast type="loading" title="جاري المزامنة" description="3 زيارات" />
+      <Toast type="success" title={sx('تم إضافة 4 نقاط')} />
+      <Toast type="error" title={sx('ماقدرناش نحفظ، حاول تاني')} action={{ label: sx('حاول تاني'), onPress: () => {} }} />
+      <Toast type="info" title={sx('هنرفع البيانات أول ما النت يرجع')} onClose={() => {}} />
+      <Toast type="loading" title={sx('جاري المزامنة')} description={sx('3 زيارات')} />
     </Stack>
   ),
 };

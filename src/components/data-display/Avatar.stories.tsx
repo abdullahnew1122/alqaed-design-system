@@ -10,7 +10,7 @@ import { Switch } from '../selection/Switch';
 import { Link } from '../actions/Link';
 import { Button } from '../actions/Button';
 import { Section, Stack, Row, Cell } from '../../stories/helpers';
-import { useT } from '../../i18n';
+import { useT, sx } from '../../i18n';
 
 const meta = {
   title: 'Components/Data Display/Avatar',
@@ -24,10 +24,10 @@ export const Avatars: StoryObj<typeof Avatar> = {
   name: 'Avatar',
   render: () => (
     <Stack className="gap-6">
-      <Section title="Sizes · initials"><Row>{(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((s) => <Avatar key={s} size={s} name="أحمد محمود" />)}</Row></Section>
-      <Section title="Types"><Row><Avatar name="أحمد محمود" /><Avatar icon={<Store />} /><Avatar /><Avatar name="Sara Ali" /></Row></Section>
-      <Section title="Presence"><Row><Avatar name="أحمد محمود" presence="online" size="lg" /><Avatar name="منى سعيد" presence="idle" size="lg" /><Avatar name="خالد حسن" presence="offline" size="lg" /></Row></Section>
-      <Section title="Group"><AvatarGroup people={['أحمد محمود', 'منى سعيد', 'خالد حسن', 'سارة علي', 'محمد فتحي', 'هبة طارق'].map((name) => ({ name }))} /></Section>
+      <Section title="Sizes · initials"><Row>{(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((s) => <Avatar key={s} size={s} name={sx('أحمد محمود')} />)}</Row></Section>
+      <Section title="Types"><Row><Avatar name={sx('أحمد محمود')} /><Avatar icon={<Store />} /><Avatar /><Avatar name="Sara Ali" /></Row></Section>
+      <Section title="Presence"><Row><Avatar name={sx('أحمد محمود')} presence="online" size="lg" /><Avatar name={sx('منى سعيد')} presence="idle" size="lg" /><Avatar name={sx('خالد حسن')} presence="offline" size="lg" /></Row></Section>
+      <Section title="Group"><AvatarGroup people={[sx('أحمد محمود'), sx('منى سعيد'), sx('خالد حسن'), sx('سارة علي'), sx('محمد فتحي'), sx('هبة طارق')].map((name) => ({ name }))} /></Section>
     </Stack>
   ),
 };

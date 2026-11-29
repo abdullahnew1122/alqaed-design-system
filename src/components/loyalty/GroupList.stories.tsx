@@ -3,6 +3,7 @@ import { GroupList, TransactionRow } from './Rewards';
 import { EmptyState } from '../feedback/States';
 import { Skeleton } from '../feedback/Skeleton';
 import { Section, Stack } from '../../stories/helpers';
+import { sx } from '../../i18n';
 
 const meta = {
   title: 'Al-Qaed/App Patterns/Group List',
@@ -18,8 +19,8 @@ export const Transactions: Story = {
   render: () => (
     <GroupList aria-label="activity">
       <TransactionRow type="earn" points={4} date="26/11/2026 · 10:30" />
-      <TransactionRow type="redeem" points={200} subtitle="العجلة 2" date="25/11/2026 · 18:02" />
-      <TransactionRow type="gift" points={0} subtitle="عند المندوب" date="25/11/2026 · 13:05" />
+      <TransactionRow type="redeem" points={200} subtitle={sx('العجلة 2')} date="25/11/2026 · 18:02" />
+      <TransactionRow type="gift" points={0} subtitle={sx('عند المندوب')} date="25/11/2026 · 13:05" />
       <TransactionRow type="pending-sync" points={4} date="26/11/2026 · 10:41" />
     </GroupList>
   ),
