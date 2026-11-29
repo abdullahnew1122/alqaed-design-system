@@ -1,35 +1,40 @@
 import { type ReactNode } from 'react';
-import { TrendingUp, TrendingDown, Minus, Crown, Gift, FileCheck2, Coins, Info, SlidersHorizontal, ChevronDown, Users } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, Crown, Gift, FileCheck2, Coins, Info, SlidersHorizontal, ChevronDown, Users, Store } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { useT, useLocale, formatNumber } from '../../i18n';
 import { Avatar } from '../data-display/Avatar';
 import { PresenceDot } from '../map/Map';
 
-export interface KPICardProps { label: ReactNode; value: number; delta?: number; suffix?: string; target?: number; spark?: number[]; className?: string }
+export interface KPICardProps { label: ReactNode; value: number; delta?: number; suffix?: string; target?: number; spark?: number[]; icon?: ReactNode; className?: string }
 
-/** Metric tile. Delta carries an arrow and sign, not color alone. Figma: `KPI Card` (Up / Down / Neutral). */
-export function KPICard({ label, value, delta, suffix, target, spark = [3, 5, 4, 6, 5, 8, 7, 9], className }: KPICardProps) {
+/**
+ * Metric tile (redesign v2): white card radius 24, tinted icon tile and delta chip on top, a 40px
+ * number, label, and a sparkline. Delta carries an arrow and sign, not color alone.
+ * Figma: `KPI Card` (Up / Down / Neutral × Direction).
+ */
+export function KPICard({ label, value, delta, suffix, target, spark = [3, 5, 4, 6, 5, 8, 7, 9], icon, className }: KPICardProps) {
   const { locale } = useLocale();
   const dir = delta === undefined || delta === 0 ? 'neutral' : delta > 0 ? 'up' : 'down';
   const max = Math.max(...spark); const min = Math.min(...spark);
-  const pts = spark.map((v, i) => `${(i / (spark.length - 1)) * 100},${28 - ((v - min) / (max - min || 1)) * 24}`).join(' ');
+  const pts = spark.map((v, i) => `${(i / (spark.length - 1)) * 100},${24 - ((v - min) / (max - min || 1)) * 20}`).join(' ');
   return (
-    <div className={cn('flex flex-col gap-3 rounded-xl bg-surface p-5', className)}>
-      <span className="type-body-sm text-fg-secondary">{label}</span>
-      <div className="flex items-end justify-between gap-2">
-        <span className="aq-num type-number-lg text-fg-primary">{formatNumber(value, locale)}{suffix && <span className="type-body-sm text-fg-secondary"> {suffix}</span>}</span>
-        <svg aria-hidden viewBox="0 0 100 30" className="h-8 w-20 overflow-visible"><polyline points={pts} fill="none" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={dir === 'down' ? 'stroke-status-negative-solid' : 'stroke-accent'} /></svg>
-      </div>
+    <div className={cn('flex flex-col gap-2 rounded-[24px] bg-surface p-4 shadow-card', className)}>
       <div className="flex items-center justify-between">
+        <span className="grid size-8 place-items-center rounded-md bg-accent-pale text-icon-accent [&_svg]:size-4">{icon ?? <Store />}</span>
         {delta !== undefined && (
-          <span dir="ltr" className={cn('aq-num inline-flex items-center gap-1 rounded-full px-2 py-0.5 type-caption-md font-bold',
+          <span dir="ltr" className={cn('aq-num inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 type-caption-md font-medium',
             dir === 'up' && 'bg-status-positive-soft text-fg-positive', dir === 'down' && 'bg-status-negative-soft text-fg-negative', dir === 'neutral' && 'bg-muted text-fg-secondary')}>
-            {dir === 'up' ? <TrendingUp className="size-3.5" /> : dir === 'down' ? <TrendingDown className="size-3.5" /> : <Minus className="size-3.5" />}
+            {dir === 'up' ? <TrendingUp className="size-3" /> : dir === 'down' ? <TrendingDown className="size-3" /> : <Minus className="size-3" />}
             {delta > 0 ? '+' : ''}{delta}%
           </span>
         )}
-        {target !== undefined && <span className="aq-num type-caption-md text-fg-muted">/ {formatNumber(target, locale)}</span>}
       </div>
+      <span className="aq-num type-number-xl font-extrabold text-fg-primary">
+        {formatNumber(value, locale)}{suffix && <span className="type-number-md text-fg-secondary">{suffix}</span>}
+        {target !== undefined && <span className="type-number-md text-fg-muted">/{formatNumber(target, locale)}</span>}
+      </span>
+      <span className="type-body-sm text-fg-secondary">{label}</span>
+      <svg aria-hidden viewBox="0 0 100 26" preserveAspectRatio="none" className="h-[22px] w-full overflow-visible"><polyline points={pts} fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" className={dir === 'down' ? 'stroke-status-negative-solid' : 'stroke-status-positive-solid'} /></svg>
     </div>
   );
 }

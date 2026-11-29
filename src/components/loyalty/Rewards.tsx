@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { Plus, Gift, Minus, CloudUpload, QrCode, Clock3, XCircle, PartyPopper, Unlock } from 'lucide-react';
+import { useMemo, Children, type ReactNode } from 'react';
+import { Gift, ScanLine, Disc3, RefreshCw, QrCode, Clock3, XCircle, PartyPopper, Unlock } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { useT, useLocale } from '../../i18n';
 import { Badge } from '../data-display/Badge';
@@ -9,23 +9,38 @@ export type TransactionType = 'earn' | 'redeem' | 'gift' | 'pending-sync';
 
 export interface TransactionRowProps { type: TransactionType; title?: string; subtitle?: string; points: number; date?: string; className?: string }
 
-/** Points history row. +/− in Outfit with the right color. Figma: `Transaction Row` (Earn / Redeem / Gift / Pending Sync). */
+/**
+ * Points history row (redesign v2): tinted 44px icon tile, title, product and date lines, and a
+ * tinted value chip. Rows have no background; put them in a `GroupList` card.
+ * Figma: `Transaction Row` (Earn / Redeem / Gift / Pending Sync × Direction).
+ */
 export function TransactionRow({ type, title, subtitle, points, date, className }: TransactionRowProps) {
   const t = useT();
+  const { locale } = useLocale();
   const cfg = {
-    earn: { icon: <Plus />, tone: 'bg-accent-pale text-icon-accent', title: t('loyalty/earned'), sign: '+', color: 'text-fg-primary' },
-    redeem: { icon: <Minus />, tone: 'bg-muted text-icon-primary', title: t('action/redeem'), sign: '−', color: 'text-fg-secondary' },
-    gift: { icon: <Gift />, tone: 'bg-status-positive-soft text-status-positive-solid', title: t('loyalty/redeemed'), sign: '', color: 'text-fg-positive' },
-    'pending-sync': { icon: <CloudUpload />, tone: 'bg-status-info-soft text-status-info-solid', title: t('status/syncing'), sign: '+', color: 'text-fg-muted' },
+    earn: { icon: <ScanLine />, tone: 'bg-status-positive-soft text-status-positive-solid', chip: 'bg-status-positive-soft text-fg-positive', title: t('loyalty/earned'), value: `+${Math.abs(points)}` },
+    redeem: { icon: <Disc3 />, tone: 'bg-accent-pale text-icon-accent', chip: 'bg-accent-pale text-fg-link', title: locale === 'ar' ? 'لفة عجلة' : 'Wheel spin', value: `−${Math.abs(points)}` },
+    gift: { icon: <Gift />, tone: 'bg-accent-pale text-icon-accent', chip: 'bg-accent-pale text-fg-link', title: t('loyalty/redeemed'), value: t('loyalty/gift-name') },
+    'pending-sync': { icon: <RefreshCw />, tone: 'bg-status-warning-soft text-status-warning-solid', chip: 'bg-status-warning-soft text-fg-warning', title: t('status/syncing'), value: `+${Math.abs(points)}` },
   }[type];
   return (
-    <div className={cn('flex min-h-16 items-center gap-3 rounded-lg bg-surface px-4 py-3', className)}>
-      <span className={cn('grid size-10 shrink-0 place-items-center rounded-full [&_svg]:size-5', cfg.tone)}>{cfg.icon}</span>
-      <div className="flex min-w-0 flex-1 flex-col">
+    <div className={cn('flex min-h-[88px] items-center gap-3 px-3.5 py-3', className)}>
+      <span className={cn('grid size-11 shrink-0 place-items-center rounded-[14px] [&_svg]:size-5', cfg.tone)}>{cfg.icon}</span>
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate type-body-md font-bold">{title ?? cfg.title}</span>
-        <span className="truncate type-caption-md text-fg-secondary">{subtitle ?? t('loyalty/product-50')}{date && <> · <span className="aq-num">{date}</span></>}</span>
+        <span className="truncate type-caption-md text-fg-secondary">{subtitle ?? t('loyalty/product-50')}</span>
+        {date && <span className="aq-num type-caption-md font-medium text-fg-muted">{date}</span>}
       </div>
-      <span dir="ltr" className={cn('aq-num shrink-0 type-number-md', cfg.color)}>{type === 'gift' ? t('loyalty/gift-name') : `${cfg.sign}${Math.abs(points)}`}</span>
+      <span dir={type === 'gift' ? undefined : 'ltr'} className={cn('aq-num shrink-0 rounded-full px-2.5 py-1 type-body-sm font-medium', cfg.chip)}>{cfg.value}</span>
+    </div>
+  );
+}
+
+/** White rounded card that groups consecutive list rows with inset dividers (v2 "Group list"). */
+export function GroupList({ children, className, 'aria-label': label }: { children: ReactNode; className?: string; 'aria-label'?: string }) {
+  return (
+    <div role="list" aria-label={label} className={cn('flex flex-col overflow-hidden rounded-[20px] border border-line-subtle bg-surface py-1 shadow-card [&>*+*]:border-t [&>*+*]:border-line-subtle', className)}>
+      {Children.toArray(children).map((c, i) => <div role="listitem" key={i}>{c}</div>)}
     </div>
   );
 }

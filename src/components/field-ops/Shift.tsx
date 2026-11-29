@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { Play, Square, Pause, Route } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Play, Pause } from 'lucide-react';
+import { HeroDecor } from '../loyalty/Points';
 import { Switch as AriaSwitch } from 'react-aria-components';
 import { cn } from '../../lib/cn';
 import { useT, useLocale } from '../../i18n';
-import { Button } from '../actions/Button';
 import { Spinner } from '../actions/Spinner';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -21,7 +21,11 @@ export interface ShiftCardProps {
   className?: string;
 }
 
-/** Work timer on the field-rep home. Hidden for the General Manager. Figma: `Shift Card` (Off / On / Paused). */
+/**
+ * Work timer on the field-rep home (redesign v2): gradient card, radius 28, status chip, one big
+ * timer, two glass stat tiles and the start / end button inside the card.
+ * Hidden for the General Manager. Figma: `Shift Card` (Off / On / Paused × Direction).
+ */
 export function ShiftCard({ state, elapsed = 0, distanceKm = 0, visits = 0, target = 12, onStart, onEnd, className }: ShiftCardProps) {
   const t = useT();
   const { locale } = useLocale();
@@ -32,32 +36,36 @@ export function ShiftCard({ state, elapsed = 0, distanceKm = 0, visits = 0, targ
     const id = setInterval(() => setSecs((s) => s + 1), 1000);
     return () => clearInterval(id);
   }, [state]);
+  const stat = (label: string, value: ReactNode) => (
+    <div className="flex flex-1 flex-col gap-0.5 rounded-lg border border-white/64 bg-white/24 px-3.5 py-3">
+      <span className="type-caption-md">{label}</span>
+      <span className="aq-num type-number-md font-bold">{value}</span>
+    </div>
+  );
   return (
-    <section className={cn('flex flex-col gap-5 rounded-xl bg-hero-bg p-6 text-hero-fg', className)}>
-      <div className="flex items-center justify-between">
-        <span className="type-body-md font-bold">{t('kpi/visits-today')}</span>
-        <span className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1 type-caption-md font-bold', state === 'on' ? 'bg-status-positive-solid text-white' : 'bg-white/15')}>
-          <span className={cn('size-2 rounded-full', state === 'on' ? 'bg-white animate-pulse' : state === 'paused' ? 'bg-status-warning-solid' : 'bg-white/50')} />
+    <section aria-label={t('kpi/work-time')} className={cn('relative flex flex-col gap-3.5 overflow-hidden rounded-[28px] bg-gradient-brand p-[22px] shadow-raised', className)}>
+      <HeroDecor />
+      <div className="relative flex items-center justify-between">
+        <span className="type-body-sm font-bold">{t('kpi/work-time')}</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/64 px-2.5 py-1 type-caption-md font-bold">
+          <span className={cn('size-2 rounded-full', state === 'on' ? 'bg-presence-online ring-2 ring-status-positive-soft' : state === 'paused' ? 'bg-presence-idle' : 'bg-presence-offline')} />
           {state === 'on' ? t('status/online') : state === 'paused' ? (locale === 'ar' ? 'استراحة' : 'Paused') : t('status/offline')}
         </span>
       </div>
-      <div className="flex items-baseline gap-2">
-        <span className="aq-num type-display-number">{visits}</span>
-        <span className="aq-num type-body-lg font-bold text-hero-accent">/ {target}</span>
+      <span className="aq-num relative type-display-number" aria-live="off">{formatDuration(secs)}</span>
+      <div className="relative flex gap-2.5">
+        {stat(t('kpi/visits-today'), <span dir="ltr">{visits} / {target}</span>)}
+        {stat(t('kpi/distance'), <span dir="ltr">{distanceKm.toFixed(1)} km</span>)}
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div className="flex flex-col gap-1 rounded-lg bg-white/10 p-3">
-          <span className="type-caption-md opacity-75">{t('kpi/work-time')}</span>
-          <span className="aq-num type-number-md" aria-live="off">{formatDuration(secs)}</span>
-        </div>
-        <div className="flex flex-col gap-1 rounded-lg bg-white/10 p-3">
-          <span className="flex items-center gap-1 type-caption-md opacity-75"><Route className="size-3.5" />{t('kpi/distance')}</span>
-          <span className="aq-num type-number-md">{distanceKm.toFixed(1)} <span className="type-caption-md">{t('unit/km')}</span></span>
-        </div>
-      </div>
-      {state === 'off'
-        ? <Button fullWidth startContent={<Play className="size-4" />} onPress={onStart}>{t('action/start-shift')}</Button>
-        : <Button fullWidth variant="destructive" startContent={state === 'paused' ? <Pause className="size-4" /> : <Square className="size-4" />} onPress={onEnd}>{t('action/end-shift')}</Button>}
+      {state === 'off' ? (
+        <button type="button" onClick={onStart} className="relative flex h-[52px] cursor-pointer items-center justify-center gap-2 rounded-lg bg-inverse type-button-md text-fg-inverse outline-none transition active:scale-[0.98] focus-visible:focus-ring">
+          <Play className="size-4 fill-current" />{t('action/start-shift')}
+        </button>
+      ) : (
+        <button type="button" onClick={onEnd} className="relative flex h-[52px] cursor-pointer items-center justify-center gap-2 rounded-lg bg-surface type-button-md text-fg-primary outline-none transition active:scale-[0.98] focus-visible:focus-ring">
+          {state === 'paused' ? <Pause className="size-4" /> : null}{t('action/end-shift')}
+        </button>
+      )}
     </section>
   );
 }

@@ -58,3 +58,6 @@ export * from './components/field-ops/Shift';
 export * from './components/field-ops/Visits';
 export * from './components/map/Map';
 export * from './components/dashboards/Dashboards';
+
+// App patterns (redesign v2)
+export * from './components/patterns/Patterns';

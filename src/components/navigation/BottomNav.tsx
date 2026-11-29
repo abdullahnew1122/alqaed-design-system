@@ -1,8 +1,7 @@
 import { type ReactNode } from 'react';
-import { Home, Gift, History, User, Map, Users, FileCheck2, BarChart3, Store } from 'lucide-react';
+import { Home, Gift, User, Map, Users, Inbox, BarChart3, Store, Disc3, ScanLine } from 'lucide-react';
 import { cn } from '../../lib/cn';
-import { useT, type StringKey } from '../../i18n';
-import { FAB } from '../actions/FAB';
+import { useT, useLocale, type StringKey } from '../../i18n';
 import { Plus } from 'lucide-react';
 
 export interface NavItemProps {
@@ -30,7 +29,7 @@ export function NavItem({ icon, label, isActive, badge, onPress }: NavItemProps)
           </span>
         ) : null}
       </span>
-      <span className={cn('type-caption-md', isActive && 'font-bold')}>{label}</span>
+      <span className="type-caption-md font-bold">{label}</span>
     </button>
   );
 }
@@ -38,7 +37,7 @@ export function NavItem({ icon, label, isActive, badge, onPress }: NavItemProps)
 const apps: Record<'loyalty' | 'field' | 'manager', { key: StringKey; icon: ReactNode; badge?: number }[]> = {
   loyalty: [
     { key: 'nav/home', icon: <Home /> }, { key: 'nav/rewards', icon: <Gift />, badge: 2 },
-    { key: 'nav/history', icon: <History /> }, { key: 'nav/profile', icon: <User /> },
+    { key: 'loyalty/wheel', icon: <Disc3 /> }, { key: 'nav/profile', icon: <User /> },
   ],
   field: [
     { key: 'nav/home', icon: <Home /> }, { key: 'nav/map', icon: <Map /> },
@@ -46,7 +45,7 @@ const apps: Record<'loyalty' | 'field' | 'manager', { key: StringKey; icon: Reac
   ],
   manager: [
     { key: 'nav/home', icon: <Home /> }, { key: 'nav/team', icon: <Users /> },
-    { key: 'nav/requests', icon: <FileCheck2 />, badge: 5 }, { key: 'nav/reports', icon: <BarChart3 /> },
+    { key: 'nav/requests', icon: <Inbox />, badge: 5 }, { key: 'nav/reports', icon: <BarChart3 /> }, { key: 'nav/profile', icon: <User /> },
   ],
 };
 
@@ -54,34 +53,44 @@ export interface BottomNavProps {
   app?: 'loyalty' | 'field' | 'manager';
   active?: number;
   onChange?: (index: number) => void;
-  /** Centre FAB: Scan (loyalty) / New visit (field). Managers have no FAB. */
+  /** Raised centre button: Scan (loyalty) / Add (field). Managers get a 5th tab instead. */
   showFab?: boolean;
+  /** Label under the raised button. */
+  fabLabel?: ReactNode;
   onFabPress?: () => void;
   className?: string;
 }
 
-/** 4 destinations with a centred 64px FAB slot. Figma: `Bottom Nav` (Loyalty / Field / Manager). */
-export function BottomNav({ app = 'loyalty', active = 0, onChange, showFab = app !== 'manager', onFabPress, className }: BottomNavProps) {
+/**
+ * Redesign v2: white bar with a rounded top and soft shadow, a raised 62px gradient button with a
+ * label in the middle (Scan / Add), and a pill indicator on the active tab.
+ * Figma: `Bottom Nav` (Loyalty / Field / Manager × Direction).
+ */
+export function BottomNav({ app = 'loyalty', active = 0, onChange, showFab = app !== 'manager', fabLabel, onFabPress, className }: BottomNavProps) {
   const t = useT();
+  const { locale } = useLocale();
   const items = apps[app];
-  const render = (i: number) => (
+  const render = (i: number) => items[i] && (
     <NavItem key={items[i].key} icon={items[i].icon} label={t(items[i].key)} badge={items[i].badge} isActive={active === i} onPress={() => onChange?.(i)} />
   );
+  const label = fabLabel ?? (app === 'loyalty' ? t('action/scan') : (locale === 'ar' ? 'إضافة' : 'Add'));
   return (
-    <nav className={cn('relative flex h-[72px] items-center gap-1 border-t border-line-subtle bg-nav-bg px-2 pb-1', className)}>
+    <nav className={cn('relative flex items-start gap-0.5 rounded-t-[28px] bg-nav-bg px-3.5 pb-[22px] pt-2.5 shadow-[0_-6px_24px_var(--aq-shadow-default)]', className)}>
       {render(0)}{render(1)}
-      {showFab && (
-        <div className="relative -mt-10 flex w-20 shrink-0 justify-center">
-          <FAB
-            styleVariant={app === 'loyalty' ? 'gradient' : 'accent'}
-            aria-label={app === 'loyalty' ? t('action/scan') : t('action/new-visit')}
-            icon={app === 'loyalty' ? undefined : <Plus strokeWidth={2.5} />}
-            onPress={onFabPress}
-            className="ring-4 ring-canvas"
-          />
+      {showFab ? (
+        <div className="flex w-[72px] shrink-0 flex-col items-center">
+          <button
+            type="button"
+            onClick={onFabPress}
+            aria-label={typeof label === 'string' ? label : undefined}
+            className="-mt-8 grid size-[62px] cursor-pointer place-items-center rounded-full border-4 border-nav-bg bg-gradient-brand shadow-fab outline-none transition active:scale-95 focus-visible:focus-ring [&_svg]:size-7"
+          >
+            {app === 'loyalty' ? <ScanLine strokeWidth={2.25} /> : <Plus strokeWidth={2.5} />}
+          </button>
+          <span aria-hidden className="mt-1 type-caption-md font-bold text-nav-active">{label}</span>
         </div>
-      )}
-      {render(2)}{render(3)}
+      ) : null}
+      {render(2)}{render(3)}{render(4)}
     </nav>
   );
 }

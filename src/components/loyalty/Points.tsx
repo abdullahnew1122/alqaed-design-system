@@ -1,8 +1,7 @@
-import { Sparkles, Gift, Lock, Check, Disc3 } from 'lucide-react';
+import { Gift, Lock, Check, Disc3, ScanLine } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { useCountUp } from '../../lib/useCountUp';
 import { formatNumber, useLocale, useT } from '../../i18n';
-import { ProgressBar } from '../feedback/Progress';
 
 export interface PointsHeroProps {
   balance: number;
@@ -10,20 +9,34 @@ export interface PointsHeroProps {
   cyclePoints: number;
   cycleTarget?: number;
   cycleNumber?: number;
-  /** Number of wheels per cycle (marks on the track). */
+  /** Number of wheels per cycle (one progress segment per wheel). */
   wheels?: number;
+  /** Inline primary action: scan a new sack code. Set `false` to hide. */
+  onScan?: (() => void) | false;
   className?: string;
 }
 
+/** Soft white circles that decorate every v2 gradient hero card. */
+export function HeroDecor() {
+  return (
+    <>
+      <span aria-hidden className="pointer-events-none absolute -end-10 -top-12 size-[180px] rounded-full bg-white/24" />
+      <span aria-hidden className="pointer-events-none absolute -bottom-14 -start-8 size-[120px] rounded-full bg-white/12" />
+    </>
+  );
+}
+
 /**
- * Loyalty home hero — the brand moment. Brand gradient, one Outfit 800 number, one progress track
- * with wheel stops and one sentence. Figma: `Points Hero` (Default / Near Milestone / Cycle Complete).
+ * Loyalty home hero (redesign v2). Gradient card, radius 28: cycle chip, one 56px number,
+ * one progress segment per wheel, a "next wheel" line, and the scan button inside the card.
+ * Figma: `Points Hero` (Default / Near Milestone / Cycle Complete × Direction).
  */
-export function PointsHero({ balance, cyclePoints, cycleTarget = 200, cycleNumber = 7, wheels = 3, className }: PointsHeroProps) {
+export function PointsHero({ balance, cyclePoints, cycleTarget = 200, cycleNumber, wheels = 3, onScan, className }: PointsHeroProps) {
   const t = useT();
   const { locale } = useLocale();
   const shown = useCountUp(balance);
   const step = cycleTarget / wheels;
+  const pts = Math.min(cyclePoints, cycleTarget);
   const nextStop = Math.min(cycleTarget, Math.round(Math.ceil((cyclePoints + 1) / step) * step));
   const remaining = Math.max(0, nextStop - cyclePoints);
   const complete = cyclePoints >= cycleTarget;
@@ -33,25 +46,43 @@ export function PointsHero({ balance, cyclePoints, cycleTarget = 200, cycleNumbe
     ? locale === 'ar' ? 'خلصت الدورة! العجلات كلها جاهزة' : 'Cycle complete! All wheels are ready'
     : locale === 'ar' ? `باقي ${remaining} نقطة وتفتح العجلة ${ordinals[unlocked]}` : `${remaining} points to unlock the ${ordinals[unlocked]} wheel`;
   return (
-    <section aria-label={t('loyalty/your-points')} className={cn('relative flex flex-col gap-4 overflow-hidden rounded-xl bg-gradient-brand p-6 shadow-card', className)}>
-      <Sparkles aria-hidden className="absolute -end-4 -top-4 size-28 opacity-15" />
-      <div className="flex items-center justify-between">
-        <span className="type-body-md font-bold">{t('loyalty/your-points')}</span>
-        <span className="aq-num inline-flex items-center gap-1 rounded-full bg-black/10 px-3 py-1 type-caption-md font-bold">
-          <Disc3 className="size-3.5" />{t('loyalty/cycle')} {cycleNumber}
+    <section aria-label={t('loyalty/your-points')} className={cn('relative flex flex-col gap-3.5 overflow-hidden rounded-[28px] bg-gradient-brand p-[22px] shadow-raised', className)}>
+      <HeroDecor />
+      <div className="relative flex items-center justify-between">
+        <span className="type-body-sm font-bold">{t('loyalty/your-points')}</span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-white/64 px-3 py-1 type-caption-md font-bold">
+          <Disc3 className="size-4" />{t('loyalty/cycle')}
+          <span className="aq-num font-medium">{cycleNumber ?? `${unlocked}/${wheels}`}</span>
         </span>
       </div>
-      <div className="flex items-baseline gap-2">
+      <div className="relative flex items-baseline gap-2">
         <span className="aq-num type-display-number" aria-live="polite">{formatNumber(shown, locale)}</span>
-        <span className="type-body-lg font-bold">{t('loyalty/points')}</span>
+        <span className="type-body-md font-bold">{t('loyalty/points')}</span>
       </div>
-      <div className="flex flex-col gap-2">
-        <ProgressBar value={Math.min(cyclePoints, cycleTarget)} maxValue={cycleTarget} type="segmented" segments={wheels} tone="on-hero" label={t('loyalty/cycle')} isLabelHidden />
-        <div className="flex items-center justify-between gap-2">
-          <span className={cn('type-body-sm', remaining <= 20 && !complete && 'font-bold')}>{message}</span>
-          <span className="aq-num shrink-0 type-caption-md font-bold opacity-80">{formatNumber(Math.min(cyclePoints, cycleTarget), locale)}/{cycleTarget}</span>
-        </div>
+      <div className="relative flex gap-1.5" role="progressbar" aria-label={t('loyalty/cycle')} aria-valuenow={pts} aria-valuemin={0} aria-valuemax={cycleTarget}>
+        {Array.from({ length: wheels }).map((_, i) => {
+          const fill = Math.max(0, Math.min(1, (pts - i * step) / step));
+          return (
+            <span key={i} className="h-2 flex-1 overflow-hidden rounded-[5px] bg-black/12">
+              <span className="block h-full rounded-[5px] bg-inverse transition-[width] duration-500" style={{ width: `${fill * 100}%` }} />
+            </span>
+          );
+        })}
       </div>
+      <div className="relative flex items-center gap-2 rounded-full bg-white/64 px-3 py-2">
+        <Disc3 aria-hidden className="size-[18px] shrink-0" />
+        <span className={cn('type-body-sm', remaining <= 30 && !complete && 'font-bold')}>{message}</span>
+      </div>
+      {onScan !== false && (
+        <button
+          type="button"
+          onClick={onScan || undefined}
+          className="relative flex h-[54px] cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-inverse px-4 type-button-lg text-fg-inverse outline-none transition active:scale-[0.98] focus-visible:focus-ring"
+        >
+          <ScanLine className="size-[22px]" />
+          {locale === 'ar' ? 'امسح كود شكارة جديدة' : 'Scan a new sack code'}
+        </button>
+      )}
     </section>
   );
 }
@@ -68,10 +99,23 @@ export function PointsChip({ points, className }: { points: number; className?: 
 
 export type WheelState = 'played' | 'ready' | 'locked';
 
-export interface WheelCardProps { state: WheelState; index: number; pointsRemaining?: number; onPress?: () => void; className?: string }
+export interface WheelCardProps {
+  state: WheelState;
+  index: number;
+  /** Locked: points left until this wheel opens. */
+  pointsRemaining?: number;
+  /** Locked: progress toward this wheel, 0–1. */
+  progress?: number;
+  onPress?: () => void;
+  className?: string;
+}
 
-/** One of the 3 wheels in a cycle. Only Ready is pressable; Locked shows points remaining. Figma: `Wheel Card`. */
-export function WheelCard({ state, index, pointsRemaining, onPress, className }: WheelCardProps) {
+/**
+ * One of the 3 wheels in a cycle (redesign v2). Played = green check, Ready = pale gold card with a
+ * gradient wheel and an ink "Play now" pill (the only pressable state), Locked = lock + mini progress.
+ * Figma: `Wheel Card` (Played / Ready / Locked).
+ */
+export function WheelCard({ state, index, pointsRemaining, progress, onPress, className }: WheelCardProps) {
   const t = useT();
   const { locale } = useLocale();
   const isReady = state === 'ready';
@@ -81,23 +125,34 @@ export function WheelCard({ state, index, pointsRemaining, onPress, className }:
       type={isReady ? 'button' : undefined}
       onClick={isReady ? onPress : undefined}
       className={cn(
-        'flex w-24 flex-col items-center gap-2 rounded-lg p-3 text-center',
-        state === 'played' && 'bg-muted text-fg-secondary',
-        isReady && 'cursor-pointer bg-gradient-brand shadow-raised outline-none transition active:scale-95 focus-visible:focus-ring',
-        state === 'locked' && 'border border-dashed border-line-strong bg-surface text-fg-muted',
+        'flex min-w-0 flex-1 flex-col items-center gap-2 rounded-[20px] border px-3 pb-3.5 pt-4 text-center shadow-card',
+        isReady ? 'cursor-pointer border-accent-border bg-accent-pale outline-none transition active:scale-95 focus-visible:focus-ring' : 'border-line-subtle bg-surface',
         className,
       )}
     >
-      <span className={cn('relative grid size-11 place-items-center rounded-full [&_svg]:size-5', isReady ? 'bg-black text-accent' : 'bg-surface')}>
-        {isReady && <span aria-hidden className="absolute inset-0 rounded-full bg-black/40 animate-[aq-pulse-ring_1.6s_ease-out_infinite]" />}
-        {state === 'played' ? <Check /> : state === 'locked' ? <Lock /> : <Disc3 className="animate-spin [animation-duration:3s]" />}
+      <span className={cn('relative grid size-[52px] place-items-center rounded-full [&_svg]:size-6',
+        state === 'played' && 'bg-status-positive-soft text-status-positive-solid',
+        isReady && 'bg-gradient-brand shadow-raised',
+        state === 'locked' && 'bg-subtle text-icon-secondary')}
+      >
+        {isReady && <span aria-hidden className="absolute inset-0 rounded-full bg-accent/40 animate-[aq-pulse-ring_1.6s_ease-out_infinite]" />}
+        {state === 'played' ? <Check strokeWidth={2.5} /> : state === 'locked' ? <Lock /> : <Disc3 className="relative animate-spin [animation-duration:3s]" />}
       </span>
-      <span className="type-caption-md font-bold">{t('loyalty/wheel')} <span className="aq-num">{index}</span></span>
-      <span className="type-caption-sm">
-        {state === 'locked' && pointsRemaining !== undefined
-          ? <span className="aq-num">{locale === 'ar' ? `باقي ${pointsRemaining}` : `${pointsRemaining} left`}</span>
-          : t(`status/${state}`)}
+      <span className={cn('type-title-md font-bold', state === 'played' ? 'text-fg-secondary' : state === 'locked' ? 'text-fg-muted' : 'text-fg-primary')}>
+        {t('loyalty/wheel')} <span className="aq-num">{index}</span>
       </span>
+      {state === 'played' && <span className="rounded-full bg-status-positive-soft px-3 py-1 type-caption-md font-bold text-fg-positive">{locale === 'ar' ? 'تم اللعب ✓' : 'Played ✓'}</span>}
+      {isReady && <span className="rounded-full bg-inverse px-3 py-1.5 type-caption-md font-bold text-fg-inverse">{locale === 'ar' ? 'العب الآن' : 'Play now'}</span>}
+      {state === 'locked' && (
+        <>
+          <span aria-hidden className="h-1.5 w-full max-w-[85px] overflow-hidden rounded-full bg-line-subtle">
+            <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.round((progress ?? 0.5) * 100)}%` }} />
+          </span>
+          <span className="aq-num type-caption-md text-fg-secondary">
+            {pointsRemaining !== undefined ? (locale === 'ar' ? `باقي ${pointsRemaining} نقطة` : `${pointsRemaining} pts left`) : t('status/locked')}
+          </span>
+        </>
+      )}
     </Comp>
   );
 }

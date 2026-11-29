@@ -21,45 +21,66 @@ export interface AppBarProps {
   title?: ReactNode;
   /** Home: user name for the greeting. */
   userName?: string;
+  /** Home: line above the name (greeting, or role · area for field apps). */
   greeting?: string;
   notifications?: number;
   onBack?: () => void;
   actions?: ReactNode;
-  /** Use the brand app-bar colors (gold / ink / green). Otherwise transparent on canvas. */
+  /** @deprecated v2 app bars always sit on the canvas. Kept for compatibility. */
   branded?: boolean;
   children?: ReactNode;
   className?: string;
 }
 
-/**
- * Top bar. Brand-driven: Loyalty gold, Marketing ink, Sales green (Figma `brand/app-bar/*`).
- * Figma: `App Bar` (Home / Page / Search × Direction). Back arrow mirrors in RTL.
- */
-export function AppBar({ type = 'page', title, userName, greeting, notifications, onBack, actions, branded = true, children, className }: AppBarProps) {
-  const t = useT();
+/** 44px round white button used in the v2 app bar (bell, back, actions). */
+export function AppBarButton({ label, onPress, children, badge }: { label: string; onPress?: () => void; children: ReactNode; badge?: boolean }) {
   return (
-    <header className={cn('flex min-h-14 items-center gap-2 px-4 py-2', branded ? 'bg-app-bar-bg text-app-bar-fg' : 'bg-transparent text-fg-primary', className)}>
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onPress}
+      className="relative grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line-subtle bg-surface text-icon-primary shadow-card outline-none transition active:scale-95 focus-visible:focus-ring [&_svg]:size-6"
+    >
+      {children}
+      {badge && <span aria-hidden className="absolute right-2.5 top-2 size-2.5 rounded-full bg-status-negative-solid ring-2 ring-surface" />}
+    </button>
+  );
+}
+
+/** Gradient initials avatar used on the v2 home app bar. */
+function GradientAvatar({ name }: { name: string }) {
+  return (
+    <span role="img" aria-label={name} className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-brand type-title-md shadow-card">
+      <span aria-hidden>{name.trim()[0]}</span>
+    </span>
+  );
+}
+
+/**
+ * Top bar (redesign v2): sits on the canvas color with no colored band, round white 44px buttons
+ * and a gradient avatar on Home. Figma: `App Bar` (Home / Page / Search × Direction). Back arrow mirrors in RTL.
+ */
+export function AppBar({ type = 'page', title, userName, greeting, notifications, onBack, actions, children, className }: AppBarProps) {
+  const t = useT();
+  const name = userName ?? t('sample/person');
+  return (
+    <header className={cn('flex min-h-[68px] items-center gap-3 bg-app-bar-bg px-4 py-3 text-app-bar-fg', className)}>
       {type === 'home' ? (
         <>
-          <Avatar name={userName ?? t('sample/person')} size="md" className={branded ? 'bg-app-bar-accent/15 text-current' : ''} />
+          <GradientAvatar name={name} />
           <div className="flex min-w-0 flex-1 flex-col">
-            <span className="type-caption-md opacity-80">{greeting ?? t('greeting/evening')}</span>
-            <span className="truncate type-title-md">{userName ?? t('sample/person')}</span>
+            <span className="truncate type-caption-md text-fg-secondary">{greeting ?? t('greeting/evening')}</span>
+            <span className="truncate type-title-md font-bold">{name}</span>
           </div>
-          <CountBadge count={notifications}>
-            <IconButton aria-label={t('nav/notifications')} className="text-current data-hovered:bg-black/10"><Bell /></IconButton>
-          </CountBadge>
+          {actions}
+          <AppBarButton label={t('nav/notifications')} badge={!!notifications}><Bell /></AppBarButton>
         </>
       ) : (
         <>
-          {onBack && (
-            <IconButton aria-label={t('action/back')} onPress={onBack} className="-ms-2 text-current data-hovered:bg-black/10">
-              <ArrowRight className="ltr:rotate-180" />
-            </IconButton>
-          )}
+          {onBack && <AppBarButton label={t('action/back')} onPress={onBack}><ArrowRight className="ltr:rotate-180" /></AppBarButton>}
           {type === 'search' ? (
             children ?? (
-              <div className="flex h-11 flex-1 items-center gap-2 rounded-full bg-surface px-4 text-fg-muted">
+              <div className="flex h-11 flex-1 items-center gap-2 rounded-full border border-line-subtle bg-surface px-4 text-fg-secondary">
                 <Search className="size-5" /><span className="type-body-md">{t('field/search-merchant')}</span>
               </div>
             )

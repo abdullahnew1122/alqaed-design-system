@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Wheels: Story = {
   name: 'Wheel cards',
-  render: () => <Row><WheelCard index={1} state="played" /><WheelCard index={2} state="ready" /><WheelCard index={3} state="locked" pointsRemaining={30} /></Row>,
+  render: () => <Row className="max-w-[358px] flex-nowrap gap-2"><WheelCard index={1} state="played" /><WheelCard index={2} state="ready" onPress={() => {}} /><WheelCard index={3} state="locked" pointsRemaining={30} progress={0.7} /></Row>,
 };
 
 export const Wheel: Story = {

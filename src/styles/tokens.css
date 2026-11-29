@@ -212,9 +212,9 @@
   --aq-brand-dark-app-bar-bg: var(--aq-neutral-950);
   --aq-brand-dark-app-bar-fg: var(--aq-neutral-0);
   --aq-brand-dark-app-bar-accent: var(--aq-gold-400);
-  --aq-brand-hero-bg: var(--aq-neutral-900);
-  --aq-brand-hero-fg: var(--aq-neutral-0);
-  --aq-brand-hero-accent: var(--aq-gold-400);
+  --aq-brand-hero-bg: var(--aq-gold-400);
+  --aq-brand-hero-fg: var(--aq-neutral-900);
+  --aq-brand-hero-accent: var(--aq-neutral-900);
   --aq-brand-map-employee: var(--aq-gold-400);
   --aq-brand-map-employee-stroke: var(--aq-neutral-900);
 }
@@ -313,9 +313,9 @@
   --aq-gradient-brand-on: var(--aq-brand-gradient-on);
   --aq-gradient-soft-start: var(--aq-brand-gradient-soft-start);
   --aq-gradient-soft-end: var(--aq-neutral-50);
-  --aq-app-bar-bg: var(--aq-brand-app-bar-bg);
-  --aq-app-bar-fg: var(--aq-brand-app-bar-fg);
-  --aq-app-bar-accent: var(--aq-brand-app-bar-accent);
+  --aq-app-bar-bg: var(--aq-bg-canvas);
+  --aq-app-bar-fg: var(--aq-text-primary);
+  --aq-app-bar-accent: var(--aq-accent-text);
   --aq-hero-bg: var(--aq-brand-hero-bg);
   --aq-hero-fg: var(--aq-brand-hero-fg);
   --aq-hero-accent: var(--aq-brand-hero-accent);
@@ -434,9 +434,9 @@
   --aq-gradient-brand-on: var(--aq-brand-gradient-on);
   --aq-gradient-soft-start: var(--aq-brand-dark-pale);
   --aq-gradient-soft-end: var(--aq-neutral-950);
-  --aq-app-bar-bg: var(--aq-brand-dark-app-bar-bg);
-  --aq-app-bar-fg: var(--aq-brand-dark-app-bar-fg);
-  --aq-app-bar-accent: var(--aq-brand-dark-app-bar-accent);
+  --aq-app-bar-bg: var(--aq-bg-canvas);
+  --aq-app-bar-fg: var(--aq-text-primary);
+  --aq-app-bar-accent: var(--aq-accent-text);
   --aq-hero-bg: var(--aq-brand-dark-app-bar-bg);
   --aq-hero-fg: var(--aq-brand-dark-app-bar-fg);
   --aq-hero-accent: var(--aq-brand-dark-app-bar-accent);
@@ -558,6 +558,7 @@
   --aq-type-number-xs-size: 12px;
   --aq-type-number-xs-line-height: 16px;
   --aq-type-number-xs-tracking: 0px;
+  --aq-layout-direction: RTL;
 }
 
 [lang="en"] {
@@ -621,6 +622,7 @@
   --aq-type-number-xs-size: 12px;
   --aq-type-number-xs-line-height: 16px;
   --aq-type-number-xs-tracking: 0px;
+  --aq-layout-direction: LTR;
 }
 
 @theme inline {

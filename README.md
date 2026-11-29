@@ -59,6 +59,19 @@ import { AlQaedProvider, Button, PhoneField } from '@alqaed/ui';
 
 There are also full-screen templates under **Templates** (Loyalty home, Promoter home, Sales manager, Login, Approvals, Empty list).
 
+## Redesign v2 (Nov 2026)
+
+Synced with the redesigned Figma file:
+
+- **App Bar** sits on the canvas (no coloured band) with round white 44px buttons and a gradient avatar.
+- **Bottom Nav** is white with a rounded top and a raised, labelled gradient button (Scan / Add). Managers get five tabs.
+- **Points Hero**, **Shift Card** and the new **Summary Hero** are gradient cards (radius 28) with the main action inside the card.
+- **Wheel Card** shows Played (green check), Ready (pale gold, "Play now") and Locked (lock + mini progress).
+- **Transaction Row** has a tinted icon tile and value chip, and rows are grouped in a **Group List** card.
+- New **Shortcut** (56px, four per row), **Quick Action** and **Challenge Card** (weekly challenge).
+- `app-bar/*` tokens now alias the canvas, and the Marketing hero is gold like Loyalty. `layout/direction` (RTL/LTR) comes from the Language collection.
+- **Templates › Screens** has the new loyalty, promoter and manager homes, plus a loading / empty / error / offline states board.
+
 ## Rules baked in
 
 - Text on gold is always ink, never white.
